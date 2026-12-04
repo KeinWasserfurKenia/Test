@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Feadship – Speer-Yachts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; min-height: 100vh">
+  <dc-import name="W-Header" active="werften" dark="{{dark}}" hint-size="100%,90px"></dc-import>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0; display: flex; flex-direction: column; gap: 14px">
+    <nav aria-label="Brotkrumen" style="font-size: 14px; color: {{t.muted}}"><a href="W-Katalog.dc.html" style="color: {{t.muted}}">Katalog</a> / Werften / Feadship</nav>
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(56px, 9vw, 132px); line-height: .88">Feadship</h1>
+    <p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.55; color: {{t.para}}">Niederländische Werft für Motoryachten über 50 Metern. Im Index mit zwei Yachten vertreten, darunter die einzige mit Wasserstoff an Bord.</p>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid {{t.ink}}; margin-top: 40px">
+    <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 20px 20px 0">
+        <span style="font-size: 13px; color: {{t.muted}}">{{f.k}}</span>
+        <span style="{{f.style}}">{{f.v}}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <section aria-label="Yachten im Maßstab" style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 0">
+    <h2 style="margin: 0 0 24px; font-weight: 800; font-stretch: 70%; font-size: 40px">Im Index</h2>
+    <sc-for list="{{own}}" as="y" hint-placeholder-count="2">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; padding: 20px 0; border-top: 1px solid {{t.line}}">
+        <div style="flex: 999 1 460px; display: flex; flex-direction: column">
+          <div style="position: relative; height: 120px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="{{y.svg}}"><path d="{{y.d}}" fill="{{y.fill}}"></path></svg></div>
+          <div style="height: 2px; background: {{t.acc}}"></div>
+        </div>
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
+          <a href="W-Yacht.dc.html" style="color: {{t.ink}}; text-decoration: none; font-weight: 800; font-stretch: 70%; font-size: 30px">{{y.name}} →</a>
+          <span style="font-size: 18px; font-weight: 700; color: {{t.acc}}">{{y.len}} · {{y.year}}</span>
+          <span style="font-size: 15px; color: {{t.para}}">{{y.drive}}</span>
+        </div>
+      </div>
+    </sc-for>
+    <p style="margin: 8px 0 0; font-size: 13px; color: {{t.muted}}">Gleicher Maßstab wie im Katalog: volle Breite = 200 m.</p>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 96px">
+    <h2 style="margin: 0 0 8px; font-weight: 800; font-stretch: 70%; font-size: 40px">Weitere Werften</h2>
+    <sc-for list="{{others}}" as="w" hint-placeholder-count="6">
+      <a href="W-Werft.dc.html" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid {{t.line}}; color: {{t.ink}}; text-decoration: none">
+        <span style="font-size: 24px; font-weight: 800; font-stretch: 70%; min-width: 240px">{{w.name}}</span>
+        <span style="font-size: 15px; color: {{t.muted}}; min-width: 140px">{{w.land}}</span>
+        <span style="font-size: 15px; color: {{t.para}}">{{w.list}}</span>
+        <span style="margin-left: auto; font-size: 15px; font-weight: 600">Werftseite →</span>
+      </a>
+    </sc-for>
+  </section>
+
+  <dc-import name="W-Footer" dark="{{dark}}" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1900}}'>
+const THEME = (dark) => dark
+  ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
+  : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
+const WERFTEN = [
+  { id:'feadship', name:'Feadship', land:'Niederlande' },
+  { id:'oceanco', name:'Oceanco', land:'Niederlande' },
+  { id:'royalhuisman', name:'Royal Huisman', land:'Niederlande' },
+  { id:'luerssen', name:'Lürssen', land:'Deutschland' },
+  { id:'benetti', name:'Benetti', land:'Italien' },
+  { id:'vard', name:'Vard', land:'Norwegen' },
+  { id:'sunreef', name:'Sunreef Yachts', land:'Polen' }
+];
+const YACHTS = [
+  { id:'bt', name:'Breakthrough', werft:'feadship', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', type:'Motoryacht', kind:'motor' },
+  { id:'ko', name:'Koru', werft:'oceanco', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'rv', name:'REV Ocean', werft:'vard', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', type:'Forschungs- & Expeditionsyacht', kind:'research' },
+  { id:'bl', name:'Blue', werft:'luerssen', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', type:'Motoryacht', kind:'motor' },
+  { id:'vi', name:'Viva', werft:'feadship', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'la', name:'Lana', werft:'benetti', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'se', name:'Sea Eagle II', werft:'royalhuisman', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'su', name:'Sunreef 80 Eco', werft:'sunreef', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', type:'Katamaran', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+const MAXLEN = 200;
+const OPEN = '[offen]';
+
+class Component extends DCLogic {
+  renderVals() {
+    const dark = !!this.props.dark, t = THEME(dark);
+    const facts = [['Land', 'Niederlande'], ['Gegründet', OPEN], ['Standorte', OPEN], ['Yachten im Index', '2']]
+      .map(([k, v]) => ({ k, v, style: 'font-size: 26px; font-weight: 800; font-stretch: 70%; color: ' + (v === OPEN ? t.acc : t.ink) }));
+    const own = YACHTS.filter((y) => y.werft === 'feadship').sort((a, b) => b.lenN - a.lenN).map((y) => ({ ...y,
+      d: PROFILE[y.kind].d, fill: y.id === 'bt' ? t.acc : t.ink,
+      svg: 'position: absolute; left: 0; bottom: 0; width: ' + (y.lenN / MAXLEN * 100) + '%; height: ' + Math.min(120, Math.round(y.lenN * 4.2 * PROFILE[y.kind].r)) + 'px' }));
+    const others = WERFTEN.filter((w) => w.id !== 'feadship').map((w) => ({ ...w, list: YACHTS.filter((y) => y.werft === w.id).map((y) => y.name + ' ' + y.len).join(', ') }));
+    return { dark, t, facts, own, others };
+  }
+}
+</script>
+</body>
+</html>

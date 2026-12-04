@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Datenschutz – Speer-Yachts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; min-height: 100vh">
+  <dc-import name="W-Header" active="none" dark="{{dark}}" hint-size="100%,90px"></dc-import>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 96px; display: flex; flex-wrap: wrap; gap: 40px 72px">
+    <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
+      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(48px, 6vw, 84px); line-height: .92">Datenschutz</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">Welche Daten beim Besuch von Speer-Yachts verarbeitet werden, wozu und mit welchen Rechten.</p>
+      <div role="note" style="padding: 16px; border-left: 3px solid {{t.acc}}; background: {{t.surf}}; font-size: 15px; line-height: 1.55; color: {{t.para}}"><strong style="color: {{t.acc}}">Platzhalter.</strong> Alle Angaben in eckigen Klammern ersetzen und den Text vor der Veröffentlichung rechtlich prüfen lassen.</div>
+      <nav aria-label="Abschnitte" style="display: flex; flex-direction: column; border-top: 1px solid {{t.ink}}">
+        <sc-for list="{{secs}}" as="s" hint-placeholder-count="8"><a href="{{s.href}}" style="padding: 10px 0; border-bottom: 1px solid {{t.line}}; color: {{t.ink}}; text-decoration: none; font-size: 15px">{{s.n}}  {{s.h}}</a></sc-for>
+      </nav>
+    </div>
+    <div style="flex: 2 1 560px; display: flex; flex-direction: column">
+      <sc-for list="{{secs}}" as="s" hint-placeholder-count="8">
+        <div id="{{s.id}}" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 0; border-top: 1px solid {{t.line}}">
+          <h2 style="margin: 0; font-size: 22px; font-weight: 700"><span style="color: {{t.acc}}; margin-right: 12px">{{s.n}}</span>{{s.h}}</h2>
+          <sc-for list="{{s.body}}" as="b" hint-placeholder-count="2"><p style="margin: 0; font-size: 16px; line-height: 1.65; color: {{t.para}}">{{b}}</p></sc-for>
+        </div>
+      </sc-for>
+      <p style="margin: 24px 0 0; font-size: 14px; color: {{t.muted}}">Stand: [Datum]</p>
+    </div>
+  </section>
+
+  <dc-import name="W-Footer" dark="{{dark}}" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2200}}'>
+const THEME = (dark) => dark
+  ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
+  : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
+const WERFTEN = [
+  { id:'feadship', name:'Feadship', land:'Niederlande' },
+  { id:'oceanco', name:'Oceanco', land:'Niederlande' },
+  { id:'royalhuisman', name:'Royal Huisman', land:'Niederlande' },
+  { id:'luerssen', name:'Lürssen', land:'Deutschland' },
+  { id:'benetti', name:'Benetti', land:'Italien' },
+  { id:'vard', name:'Vard', land:'Norwegen' },
+  { id:'sunreef', name:'Sunreef Yachts', land:'Polen' }
+];
+const YACHTS = [
+  { id:'bt', name:'Breakthrough', werft:'feadship', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', type:'Motoryacht', kind:'motor' },
+  { id:'ko', name:'Koru', werft:'oceanco', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'rv', name:'REV Ocean', werft:'vard', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', type:'Forschungs- & Expeditionsyacht', kind:'research' },
+  { id:'bl', name:'Blue', werft:'luerssen', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', type:'Motoryacht', kind:'motor' },
+  { id:'vi', name:'Viva', werft:'feadship', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'la', name:'Lana', werft:'benetti', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'se', name:'Sea Eagle II', werft:'royalhuisman', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'su', name:'Sunreef 80 Eco', werft:'sunreef', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', type:'Katamaran', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+const MAXLEN = 200;
+const OPEN = '[offen]';
+
+const SECTIONS = [{"h": "Verantwortlicher", "body": ["[Name / Firma], [Anschrift], [E-Mail-Adresse]"]}, {"h": "Hosting", "body": ["Die Website wird bei [Anbieter, Sitz] gehostet. Grundlage ist Art. 6 Abs. 1 lit. f DSGVO; mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO."]}, {"h": "Server-Logfiles", "body": ["Beim Aufruf werden technisch notwendige Daten verarbeitet: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem. Speicherdauer: [Dauer]."]}, {"h": "Kontaktformular", "body": ["Angaben aus dem Kontaktformular (Name, E-Mail, Nachricht) verarbeiten wir zur Bearbeitung Ihrer Anfrage auf Grundlage von Art. 6 Abs. 1 lit. a und b DSGVO und löschen sie nach Abschluss, sofern keine Aufbewahrungspflicht besteht."]}, {"h": "Cookies und Statistik", "body": ["[Keine Cookies / eingesetztes Tool, Zweck, Rechtsgrundlage, Widerspruch]"]}, {"h": "Schriftarten", "body": ["Die Schrift Archivo wird [lokal vom eigenen Server / von Anbieter] geladen. Empfehlung: lokal einbinden, dann werden dabei keine Daten an Dritte übertragen."]}, {"h": "Ihre Rechte", "body": ["Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Widerruf einer Einwilligung mit Wirkung für die Zukunft."]}, {"h": "Beschwerderecht", "body": ["Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat Ihres Aufenthalts. Zuständig für uns: [Behörde]."]}];
+class Component extends DCLogic {
+  renderVals() {
+    const dark = !!this.props.dark, t = THEME(dark);
+    const secs = SECTIONS.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), id: 'abs-' + (i + 1), href: '#abs-' + (i + 1) }));
+    return { dark, t, secs };
+  }
+}
+</script>
+</body>
+</html>

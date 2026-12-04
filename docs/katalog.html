@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog · Speer-Yachts</title>
+<link rel="icon" href="assets/speer-logo-metall-600.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:var(--page-bg,#F4F2ED)}
+body.dark{--page-bg:#121417}
+.stage{overflow-x:auto}
+.stage.fixed>#app{width:1280px;margin:0 auto}
+#theme{position:fixed;right:16px;bottom:16px;z-index:50;min-height:44px;padding:0 16px;font:600 14px Archivo,system-ui,sans-serif;
+  border:1px solid currentColor;background:#F4F2ED;color:#1B1E22;cursor:pointer}
+body.dark #theme{background:#121417;color:#ECEAE4}
+.demo-note{font:13px Archivo,system-ui,sans-serif;text-align:center;padding:8px 16px;background:#1B1E22;color:#F4F2ED}
+.demo-note a{color:#F4F2ED}
+body{margin:0}</style>
+</head>
+<body>
+<div class="demo-note">Design-Demo · Inhalte und Rechtstexte sind Platzhalter</div>
+<div class="stage"><div id="app"></div></div>
+<button type="button" id="theme">Dunkle Version</button>
+<template id="tpl-W-Katalog">
+<div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; min-height: 100vh">
+  <dc-import name="W-Header" active="katalog" dark="{{dark}}" hint-size="100%,90px"></dc-import>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: end; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+      <span style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: {{t.muted}}">Index · Stand 04.12.2026</span>
+      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(48px, 7vw, 96px); line-height: .92">Katalog</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: {{t.para}}">{{count}} Yachten von {{yards}} Werften. Jede Silhouette ist im selben Maßstab gezeichnet, sortiert nach Hersteller oder nach Länge.</p>
+    </div>
+    <div role="group" aria-label="Sortierung" style="display: flex; border: 1px solid {{t.ink}}">
+      <button type="button" onClick="{{byYard}}" aria-pressed="{{isYardA}}" style="{{segYard}}">Nach Werft</button>
+      <button type="button" onClick="{{byLen}}" aria-pressed="{{isLenA}}" style="{{segLen}}">Nach Länge</button>
+    </div>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 0 40px 24px; display: flex; flex-direction: column; gap: 12px">
+    <div role="group" aria-label="Werft filtern" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <template data-for="{{yardChips}}" data-as="c">
+        <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button>
+      </template>
+    </div>
+    <div role="group" aria-label="Antrieb filtern" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+      <span style="font-size: 13px; color: {{t.muted}}; margin-right: 4px">Antrieb</span>
+      <template data-for="{{driveChips}}" data-as="c">
+        <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button>
+      </template>
+      <span style="margin-left: auto; font-size: 14px; color: {{t.muted}}">{{shown}} von {{count}} Yachten</span>
+    </div>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 0 40px 96px">
+    <div style="display: flex; flex-wrap: wrap; gap: 0 32px; border-bottom: 1px solid {{t.ink}}; padding-bottom: 6px">
+      <div style="flex: 999 1 420px; position: relative; height: 18px">
+        <template data-for="{{ticks}}" data-as="k">
+          <span style="{{k.style}}">{{k.label}}</span>
+        </template>
+      </div>
+      <div style="flex: 1 1 340px; font-size: 12px; color: {{t.muted}}">Raster 25 m · Profile schematisch</div>
+    </div>
+
+    <template data-for="{{groups}}" data-as="g">
+      <div style="display: flex; flex-direction: column">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 32px 0 8px">
+          <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 36px">{{g.name}}</h2>
+          <span style="font-size: 14px; color: {{g.metaColor}}">{{g.meta}}</span>
+          <template data-if="{{g.hasLink}}"><a href="werft.html" style="margin-left: auto; color: {{t.acc}}; font-weight: 600; font-size: 14px; text-decoration: none">Werftseite →</a></template>
+        </div>
+        <template data-for="{{g.items}}" data-as="y">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; padding: 16px 0; border-top: 1px solid {{t.line}}">
+            <div style="flex: 999 1 420px; display: flex; flex-direction: column">
+              <div style="position: relative; height: 96px">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="{{y.svg}}"><path d="{{y.d}}" fill="{{y.fill}}"></path></svg>
+              </div>
+              <div style="height: 2px; background: {{t.acc}}"></div>
+            </div>
+            <div style="flex: 1 1 340px; display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); gap: 4px 16px; align-items: baseline">
+              <a href="yacht.html" style="grid-column: 1 / -1; color: {{t.ink}}; text-decoration: none; font-weight: 800; font-stretch: 70%; font-size: 28px">{{y.name}} →</a>
+              <span style="font-size: 13px; color: {{t.muted}}">{{y.type}}</span>
+              <span style="font-size: 18px; font-weight: 700; color: {{t.acc}}">{{y.len}}</span>
+              <span style="{{y.yearStyle}}">{{y.year}}</span>
+              <span style="{{y.driveStyle}}">{{y.drive}}</span>
+            </div>
+          </div>
+        </template>
+      </div>
+    </template>
+    <template data-if="{{empty}}">
+      <p style="margin: 32px 0 0; font-size: 17px; color: {{t.para}}">Keine Yacht passt zu dieser Auswahl. <button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid {{t.ink}}; color: {{t.ink}}; font: inherit; cursor: pointer">Filter zurücksetzen</button></p>
+    </template>
+  </section>
+
+  <dc-import name="W-Footer" dark="{{dark}}" hint-size="100%,300px"></dc-import>
+</div>
+</template>
+<template id="tpl-W-Header">
+<header style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; border-bottom: 1px solid {{t.line}}">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 16px 40px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+    <a href="index.html" style="display: flex; align-items: center; gap: 12px; color: {{t.ink}}; text-decoration: none; font-weight: 800; font-stretch: 62%; font-size: 24px; letter-spacing: .02em">
+      <img src="assets/speer-logo-metall-600.png" alt="" style="width: 56px; height: auto">
+      <span>SPEER<span style="color: {{t.acc}}">—</span>YACHTS</span>
+    </a>
+    <nav aria-label="Hauptnavigation" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
+      <template data-for="{{links}}" data-as="l">
+        <a href="{{l.href}}" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
+      </template>
+    </nav>
+    <a href="kontakt.html" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border: 1px solid {{t.ink}}; color: {{t.ink}}; text-decoration: none; font-size: 14px; font-weight: 600">Quelle einreichen</a>
+  </div>
+</header>
+</template>
+<template id="tpl-W-Footer">
+<footer style="background: {{t.surf}}; color: {{t.ink}}; font-family: Archivo, sans-serif; border-top: 3px solid {{t.acc}}">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <img src="assets/speer-logo-metall-600.png" alt="Speer-Yachts" style="width: 72px; height: auto">
+      <span style="font-size: 14px; line-height: 1.5; color: {{t.para}}">Die modernsten Yachten, alle im selben Maßstab.</span>
+      <span style="font-size: 13px; color: {{t.muted}}">Stand: 04.12.2026</span>
+    </div>
+    <nav aria-label="Index" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Index</span>
+      <a href="katalog.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Katalog</a>
+      <a href="werft.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Werften</a>
+      <a href="vergleich.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Vergleich</a>
+    </nav>
+    <nav aria-label="Über" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Über</span>
+      <a href="methode.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Methode</a>
+      <a href="kontakt.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Kontakt</a>
+      <a href="kontakt.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Quelle einreichen</a>
+    </nav>
+    <nav aria-label="Rechtliches" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Rechtliches</span>
+      <a href="impressum.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Impressum</a>
+      <a href="datenschutz.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Datenschutz</a>
+    </nav>
+  </div>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 16px 40px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: {{t.muted}}; border-top: 1px solid {{t.line}}">
+    <span>© 2026 Speer-Yachts</span>
+    <span>Profile schematisch, Längen maßstäblich · Werte ohne Quelle stehen als [offen]</span>
+  </div>
+</footer>
+</template>
+<script src="runtime.js"></script>
+<script>
+DC.define('W-Katalog', function () {
+
+const THEME = (dark) => dark
+  ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
+  : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
+const WERFTEN = [
+  { id:'feadship', name:'Feadship', land:'Niederlande' },
+  { id:'oceanco', name:'Oceanco', land:'Niederlande' },
+  { id:'royalhuisman', name:'Royal Huisman', land:'Niederlande' },
+  { id:'luerssen', name:'Lürssen', land:'Deutschland' },
+  { id:'benetti', name:'Benetti', land:'Italien' },
+  { id:'vard', name:'Vard', land:'Norwegen' },
+  { id:'sunreef', name:'Sunreef Yachts', land:'Polen' }
+];
+const YACHTS = [
+  { id:'bt', name:'Breakthrough', werft:'feadship', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', type:'Motoryacht', kind:'motor' },
+  { id:'ko', name:'Koru', werft:'oceanco', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'rv', name:'REV Ocean', werft:'vard', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', type:'Forschungs- & Expeditionsyacht', kind:'research' },
+  { id:'bl', name:'Blue', werft:'luerssen', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', type:'Motoryacht', kind:'motor' },
+  { id:'vi', name:'Viva', werft:'feadship', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'la', name:'Lana', werft:'benetti', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'se', name:'Sea Eagle II', werft:'royalhuisman', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'su', name:'Sunreef 80 Eco', werft:'sunreef', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', type:'Katamaran', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+const MAXLEN = 200;
+const OPEN = '[offen]';
+
+const DRIVES = [{ id:'all', label:'Alle' }, { id:'H2', label:'Wasserstoff' }, { id:'DE', label:'Diesel-elektrisch' }, { id:'PV', label:'Solar' }, { id:'SL', label:'Segel' }];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { yard: 'all', drive: 'all', sort: 'yard' }; }
+  renderVals() {
+    const dark = !!this.props.dark, t = THEME(dark), st = this.state;
+    const chip = (on) => 'min-height: 44px; padding: 0 16px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid ' + (on ? t.ink : t.line) + '; background: ' + (on ? t.ink : 'transparent') + '; color: ' + (on ? t.onInk : t.ink);
+    const seg = (on) => 'min-height: 44px; padding: 0 18px; border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: ' + (on ? t.ink : 'transparent') + '; color: ' + (on ? t.onInk : t.ink);
+    const list = YACHTS.filter((y) => (st.yard === 'all' || y.werft === st.yard) && (st.drive === 'all' || y.grp === st.drive));
+    const row = (y) => ({ ...y,
+      d: PROFILE[y.kind].d, fill: y.id === 'bt' ? t.acc : t.ink,
+      svg: 'position: absolute; left: 0; bottom: 0; width: ' + (y.lenN / MAXLEN * 100) + '%; height: ' + Math.min(96, Math.round(y.lenN * 4.2 * PROFILE[y.kind].r)) + 'px',
+      yearStyle: 'font-size: 15px; color: ' + (y.year === OPEN ? t.acc : t.ink),
+      driveStyle: 'grid-column: 1 / -1; font-size: 14px; color: ' + (y.drive === OPEN ? t.acc : t.para) });
+    let groups;
+    if (st.sort === 'yard') {
+      groups = WERFTEN.map((w) => {
+        const items = list.filter((y) => y.werft === w.id).sort((a, b) => b.lenN - a.lenN).map(row);
+        return { name: w.name, meta: w.land + ' · ' + items.length + (items.length === 1 ? ' Yacht' : ' Yachten'), metaColor: t.muted, hasLink: w.id === 'feadship', items };
+      }).filter((g) => g.items.length);
+    } else {
+      groups = list.length ? [{ name: 'Alle Werften, nach Länge', meta: 'längste zuerst', metaColor: t.muted, hasLink: false, items: list.slice().sort((a, b) => b.lenN - a.lenN).map(row) }] : [];
+    }
+    return {
+      dark, t, groups, count: YACHTS.length, yards: WERFTEN.length, shown: list.length, empty: list.length === 0,
+      isYardA: st.sort === 'yard' ? 'true' : 'false', isLenA: st.sort === 'len' ? 'true' : 'false',
+      segYard: seg(st.sort === 'yard'), segLen: seg(st.sort === 'len'),
+      byYard: () => this.setState({ sort: 'yard' }), byLen: () => this.setState({ sort: 'len' }),
+      reset: () => this.setState({ yard: 'all', drive: 'all' }),
+      yardChips: [{ id: 'all', name: 'Alle Werften' }].concat(WERFTEN).map((w) => ({ label: w.name, on: st.yard === w.id ? 'true' : 'false', style: chip(st.yard === w.id), pick: () => this.setState({ yard: w.id }) })),
+      driveChips: DRIVES.map((d) => ({ label: d.label, on: st.drive === d.id ? 'true' : 'false', style: chip(st.drive === d.id), pick: () => this.setState({ drive: d.id }) })),
+      ticks: [0, 25, 50, 75, 100, 125, 150, 175].map((m) => ({ label: m + ' m', style: 'position: absolute; top: 0; left: ' + (m / MAXLEN * 100) + '%; font-size: 11px; color: ' + t.muted + '; border-left: 1px solid ' + t.ink + '; padding-left: 4px' }))
+    };
+  }
+}
+
+return Component;
+});
+DC.define('W-Header', function () {
+
+const THEME = (dark) => dark
+  ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
+  : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
+const WERFTEN = [
+  { id:'feadship', name:'Feadship', land:'Niederlande' },
+  { id:'oceanco', name:'Oceanco', land:'Niederlande' },
+  { id:'royalhuisman', name:'Royal Huisman', land:'Niederlande' },
+  { id:'luerssen', name:'Lürssen', land:'Deutschland' },
+  { id:'benetti', name:'Benetti', land:'Italien' },
+  { id:'vard', name:'Vard', land:'Norwegen' },
+  { id:'sunreef', name:'Sunreef Yachts', land:'Polen' }
+];
+const YACHTS = [
+  { id:'bt', name:'Breakthrough', werft:'feadship', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', type:'Motoryacht', kind:'motor' },
+  { id:'ko', name:'Koru', werft:'oceanco', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'rv', name:'REV Ocean', werft:'vard', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', type:'Forschungs- & Expeditionsyacht', kind:'research' },
+  { id:'bl', name:'Blue', werft:'luerssen', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', type:'Motoryacht', kind:'motor' },
+  { id:'vi', name:'Viva', werft:'feadship', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'la', name:'Lana', werft:'benetti', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'se', name:'Sea Eagle II', werft:'royalhuisman', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'su', name:'Sunreef 80 Eco', werft:'sunreef', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', type:'Katamaran', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+const MAXLEN = 200;
+const OPEN = '[offen]';
+
+const LINKS = [
+  { id:'katalog', label:'Katalog', href:'W-Katalog.dc.html' },
+  { id:'werften', label:'Werften', href:'W-Werft.dc.html' },
+  { id:'vergleich', label:'Vergleich', href:'W-Vergleich.dc.html' },
+  { id:'methode', label:'Methode', href:'W-Methode.dc.html' },
+  { id:'kontakt', label:'Kontakt', href:'W-Kontakt.dc.html' }
+];
+class Component extends DCLogic {
+  renderVals() {
+    const t = THEME(!!this.props.dark);
+    const act = this.props.active ?? 'katalog';
+    return { t, links: LINKS.map((l) => ({ ...l, current: l.id === act ? 'page' : 'false',
+      style: 'min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; color: ' + t.ink + '; border-bottom: 2px solid ' + (l.id === act ? t.acc : 'transparent') })) };
+  }
+}
+
+return Component;
+});
+DC.define('W-Footer', function () {
+
+const THEME = (dark) => dark
+  ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
+  : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
+const WERFTEN = [
+  { id:'feadship', name:'Feadship', land:'Niederlande' },
+  { id:'oceanco', name:'Oceanco', land:'Niederlande' },
+  { id:'royalhuisman', name:'Royal Huisman', land:'Niederlande' },
+  { id:'luerssen', name:'Lürssen', land:'Deutschland' },
+  { id:'benetti', name:'Benetti', land:'Italien' },
+  { id:'vard', name:'Vard', land:'Norwegen' },
+  { id:'sunreef', name:'Sunreef Yachts', land:'Polen' }
+];
+const YACHTS = [
+  { id:'bt', name:'Breakthrough', werft:'feadship', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', type:'Motoryacht', kind:'motor' },
+  { id:'ko', name:'Koru', werft:'oceanco', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'rv', name:'REV Ocean', werft:'vard', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', type:'Forschungs- & Expeditionsyacht', kind:'research' },
+  { id:'bl', name:'Blue', werft:'luerssen', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', type:'Motoryacht', kind:'motor' },
+  { id:'vi', name:'Viva', werft:'feadship', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'la', name:'Lana', werft:'benetti', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'se', name:'Sea Eagle II', werft:'royalhuisman', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'su', name:'Sunreef 80 Eco', werft:'sunreef', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', type:'Katamaran', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+const MAXLEN = 200;
+const OPEN = '[offen]';
+
+class Component extends DCLogic {
+  renderVals() { return { t: THEME(!!this.props.dark) }; }
+}
+
+return Component;
+});
+
+const LIGHT = "W-Katalog", DARK = null;
+function apply(isDark) {
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('theme').textContent = isDark ? 'Helle Version' : 'Dunkle Version';
+  if (DARK) DC.reset(isDark ? DARK : LIGHT, {}); else DC.reset(LIGHT, { dark: isDark });
+}
+let isDark = localStorage.getItem('speer-dark') === '1';
+document.getElementById('theme').addEventListener('click', () => { isDark = !isDark; localStorage.setItem('speer-dark', isDark ? '1' : '0'); apply(isDark); });
+apply(isDark);
+
+</script>
+</body>
+</html>

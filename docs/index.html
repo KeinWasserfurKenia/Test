@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speer-Yachts · Die modernsten Yachten im selben Maßstab</title>
+<link rel="icon" href="assets/speer-logo-metall-600.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:var(--page-bg,#F4F2ED)}
+body.dark{--page-bg:#121417}
+.stage{overflow-x:auto}
+.stage.fixed>#app{width:1280px;margin:0 auto}
+#theme{position:fixed;right:16px;bottom:16px;z-index:50;min-height:44px;padding:0 16px;font:600 14px Archivo,system-ui,sans-serif;
+  border:1px solid currentColor;background:#F4F2ED;color:#1B1E22;cursor:pointer}
+body.dark #theme{background:#121417;color:#ECEAE4}
+.demo-note{font:13px Archivo,system-ui,sans-serif;text-align:center;padding:8px 16px;background:#1B1E22;color:#F4F2ED}
+.demo-note a{color:#F4F2ED}
+body{margin:0}body.dark a{color:#ECEAE4;text-decoration:none}body.dark a:hover{color:#E4572E}
+body{margin:0}body:not(.dark) a{color:#1B1E22;text-decoration:none}body:not(.dark) a:hover{color:#B23A12}</style>
+</head>
+<body>
+<div class="demo-note">Design-Demo · Inhalte und Rechtstexte sind Platzhalter</div>
+<div class="stage fixed"><div id="app"></div></div>
+<button type="button" id="theme">Dunkle Version</button>
+<template id="tpl-S1-Massstab-Logo">
+<div style="width: 1280px; height: 1100px; overflow: hidden; background: #F4F2ED; color: #1B1E22; font-family: Archivo, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 18px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+    <a href="#" style="display: flex; align-items: center; gap: 14px; font-weight: 800; font-stretch: 62%; font-size: 26px; letter-spacing: .02em"><img src="assets/speer-logo-metall-600.png" alt="" style="width: 64px; height: auto">SPEER<span style="color: #B23A12; margin: 0 -10px">—</span>YACHTS</a>
+    <nav style="display: flex; gap: 32px; font-size: 15px; font-weight: 500">
+      <a href="katalog.html">Index</a><a href="vergleich.html">Vergleich</a><a href="yacht.html">Datenblätter</a><a href="methode.html">Methode</a><a href="kontakt.html">Kontakt</a>
+    </nav>
+    <span style="font-size: 13px; font-stretch: 75%; color: #5B5F66">1 Raster = 25 m · Längen maßstäblich</span>
+  </header>
+
+  <section style="padding: 24px 56px 0; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 40px; align-items: end">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 68px; line-height: .95; letter-spacing: -.01em">Von 24 bis 195 Metern.<br><span style="font-weight: 400; color: #5B5F66">Alle acht im selben Maßstab.</span></h1>
+    <div style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px">
+      <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4148">Speer-Yachts zeichnet jede Yacht im Index auf dieselbe Wasserlinie. Wie groß eine Yacht ist, sieht man hier, statt es nur zu lesen.</p>
+      <form style="display: flex; gap: 8px; align-items: end">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #3D4148">Ihre Yacht anlegen (Länge in m)
+          <input type="number" min="5" max="250" value="{{mine}}" onChange="{{setMine}}" style="width: 150px; height: 44px; padding: 0 12px; border: 1px solid #1B1E22; background: transparent; font: inherit; font-size: 16px">
+        </label>
+        <a href="katalog.html" style="height: 44px; padding: 0 20px; display: inline-flex; align-items: center; background: #1B1E22; color: #F4F2ED; font-weight: 600; font-size: 15px">Index öffnen</a>
+      </form>
+    </div>
+  </section>
+
+  <section style="position: relative; margin-top: 40px; height: 330px">
+    <template data-for="{{fleet}}" data-as="y">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="{{y.style}}"><path d="{{y.d}}" fill="{{y.fill}}"></path></svg>
+    </template>
+    <template data-if="{{showMine}}">
+      <div style="{{mineStyle}}"><span style="position: absolute; right: 0; top: -22px; font-size: 12px; font-weight: 600; color: #B23A12; white-space: nowrap">Ihre Yacht · {{mine}} m</span></div>
+    </template>
+  </section>
+  <div style="height: 3px; background: #B23A12"></div>
+
+  <section style="position: relative; height: 96px; margin: 0 0 0 56px">
+    <template data-for="{{ticks}}" data-as="t">
+      <div style="{{t.style}}"><span style="font-size: 11px; font-stretch: 75%; color: #5B5F66">{{t.label}}</span></div>
+    </template>
+    <template data-for="{{labels}}" data-as="y">
+      <button type="button" onClick="{{y.pick}}" style="{{y.style}}">{{y.name}} <b>{{y.len}}</b></button>
+    </template>
+  </section>
+
+  <section style="margin: 8px 56px 0; padding: 24px 0; border-top: 1px solid #CFCBC2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B5F66">Ausgewählt</span><span style="font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">{{sel.name}}</span></div>
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B5F66">Länge über alles</span><span style="font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1; color: #B23A12">{{sel.len}}</span></div>
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B5F66">Werft · Jahr</span><span style="font-size: 18px; font-weight: 600">{{sel.yard}} · {{sel.year}}</span></div>
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B5F66">Im Verhältnis</span><span style="font-size: 18px; font-weight: 600">{{ratio}}</span></div>
+  </section>
+
+  <section style="margin: 0 56px; padding-top: 32px; border-top: 1px solid #CFCBC2; display: flex; justify-content: space-between; align-items: end">
+    <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 44px">Rangliste nach Länge</h2>
+    <span style="font-size: 13px; color: #5B5F66">Profile schematisch · [Profilzeichnungen je Yacht beschaffen]</span>
+  </section>
+</div>
+</template>
+<template id="tpl-S1-Massstab-Logo-Dark">
+<div style="width: 1280px; height: 1100px; overflow: hidden; background: #121417; color: #ECEAE4; font-family: Archivo, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 18px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+    <a href="#" style="display: flex; align-items: center; gap: 14px; font-weight: 800; font-stretch: 62%; font-size: 26px; letter-spacing: .02em"><img src="assets/speer-logo-metall-600.png" alt="" style="width: 64px; height: auto">SPEER<span style="color: #E4572E; margin: 0 -10px">—</span>YACHTS</a>
+    <nav style="display: flex; gap: 32px; font-size: 15px; font-weight: 500">
+      <a href="katalog.html">Index</a><a href="vergleich.html">Vergleich</a><a href="yacht.html">Datenblätter</a><a href="methode.html">Methode</a><a href="kontakt.html">Kontakt</a>
+    </nav>
+    <span style="font-size: 13px; font-stretch: 75%; color: #A3A7AE">1 Raster = 25 m · Längen maßstäblich</span>
+  </header>
+
+  <section style="padding: 24px 56px 0; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 40px; align-items: end">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 68px; line-height: .95; letter-spacing: -.01em">Von 24 bis 195 Metern.<br><span style="font-weight: 400; color: #A3A7AE">Alle acht im selben Maßstab.</span></h1>
+    <div style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px">
+      <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9CBCF">Speer-Yachts zeichnet jede Yacht im Index auf dieselbe Wasserlinie. Wie groß eine Yacht ist, sieht man hier, statt es nur zu lesen.</p>
+      <form style="display: flex; gap: 8px; align-items: end">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #FFFFFF">Ihre Yacht anlegen (Länge in m)
+          <input type="number" min="5" max="250" value="{{mine}}" onChange="{{setMine}}" style="width: 150px; height: 44px; padding: 0 12px; border: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; font: inherit; font-size: 16px">
+        </label>
+        <a href="katalog.html" style="height: 44px; padding: 0 20px; display: inline-flex; align-items: center; background: #ECEAE4; color: #121417; font-weight: 600; font-size: 15px">Index öffnen</a>
+      </form>
+    </div>
+  </section>
+
+  <section style="position: relative; margin-top: 40px; height: 330px">
+    <template data-for="{{fleet}}" data-as="y">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="{{y.style}}"><path d="{{y.d}}" fill="{{y.fill}}"></path></svg>
+    </template>
+    <template data-if="{{showMine}}">
+      <div style="{{mineStyle}}"><span style="position: absolute; right: 0; top: -22px; font-size: 12px; font-weight: 600; color: #E4572E; white-space: nowrap">Ihre Yacht · {{mine}} m</span></div>
+    </template>
+  </section>
+  <div style="height: 3px; background: #E4572E"></div>
+
+  <section style="position: relative; height: 96px; margin: 0 0 0 56px">
+    <template data-for="{{ticks}}" data-as="t">
+      <div style="{{t.style}}"><span style="font-size: 11px; font-stretch: 75%; color: #A3A7AE">{{t.label}}</span></div>
+    </template>
+    <template data-for="{{labels}}" data-as="y">
+      <button type="button" onClick="{{y.pick}}" style="{{y.style}}">{{y.name}} <b>{{y.len}}</b></button>
+    </template>
+  </section>
+
+  <section style="margin: 8px 56px 0; padding: 24px 0; border-top: 1px solid #2E3238; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #A3A7AE">Ausgewählt</span><span style="font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">{{sel.name}}</span></div>
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #A3A7AE">Länge über alles</span><span style="font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1; color: #E4572E">{{sel.len}}</span></div>
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #A3A7AE">Werft · Jahr</span><span style="font-size: 18px; font-weight: 600">{{sel.yard}} · {{sel.year}}</span></div>
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #A3A7AE">Im Verhältnis</span><span style="font-size: 18px; font-weight: 600">{{ratio}}</span></div>
+  </section>
+
+  <section style="margin: 0 56px; padding-top: 32px; border-top: 1px solid #2E3238; display: flex; justify-content: space-between; align-items: end">
+    <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 44px">Rangliste nach Länge</h2>
+    <span style="font-size: 13px; color: #A3A7AE">Profile schematisch · [Profilzeichnungen je Yacht beschaffen]</span>
+  </section>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+DC.define('S1-Massstab-Logo', function () {
+
+const YACHTS = [
+  { id:'bt', sym:'Bt', name:'Breakthrough', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', kind:'motor' },
+  { id:'ko', sym:'Ko', name:'Koru', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', kind:'sail' },
+  { id:'rv', sym:'Rv', name:'REV Ocean', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', kind:'research' },
+  { id:'bl', sym:'Bl', name:'Blue', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', kind:'motor' },
+  { id:'vi', sym:'Vi', name:'Viva', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', kind:'motor' },
+  { id:'la', sym:'La', name:'Lana', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', kind:'motor' },
+  { id:'se', sym:'Se', name:'Sea Eagle II', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', kind:'sail' },
+  { id:'su', sym:'Su', name:'Sunreef 80 Eco', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+
+const K = 6.4, X0 = 56, H = 330;
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'bt', mine: 45 }; }
+  renderVals() {
+    const sorted = YACHTS.slice().sort((a, b) => b.lenN - a.lenN);
+    const shades = ['#D9D5CC', '#CDC8BD', '#BFB9AD', '#ADA79B', '#958F84', '#77736B', '#55534E', '#33343A'];
+    const fleet = sorted.map((y, i) => {
+      const w = y.lenN * K, h = Math.min(H, w * PROFILE[y.kind].r);
+      const on = y.id === this.state.sel;
+      return { d: PROFILE[y.kind].d, fill: on ? '#B23A12' : shades[i], style: 'position: absolute; left: ' + X0 + 'px; bottom: 0; width: ' + w + 'px; height: ' + h + 'px' };
+    });
+    const bows = YACHTS.slice().sort((a, b) => a.lenN - b.lenN);
+    const labels = bows.map((y, i) => {
+      const on = y.id === this.state.sel;
+      return { name: y.name, len: y.len, pick: () => this.setState({ sel: y.id }),
+        style: 'position: absolute; left: ' + Math.min(y.lenN * K - 8, 1050) + 'px; top: ' + (i % 2 ? 56 : 26) + 'px; min-height: 28px; padding: 2px 6px 2px 8px; border: 0; border-left: 2px solid ' + (on ? '#B23A12' : '#1B1E22') + '; background: ' + (on ? '#1B1E22' : 'transparent') + '; color: ' + (on ? '#F4F2ED' : '#1B1E22') + '; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer' };
+    });
+    const ticks = [0, 25, 50, 75, 100, 125, 150, 175].map((m) => ({ label: m + ' m', style: 'position: absolute; left: ' + (m * K) + 'px; top: 0; height: 18px; border-left: 1px solid #1B1E22; padding-left: 4px' }));
+    const sel = YACHTS.find((y) => y.id === this.state.sel);
+    const mine = Number(this.state.mine) || 0;
+    const r = sel.lenN / 24;
+    return {
+      fleet, labels, ticks, sel, mine,
+      ratio: (r).toFixed(1).replace('.', ',') + '× so lang wie die kleinste im Index',
+      showMine: mine > 0,
+      mineStyle: 'position: absolute; left: ' + X0 + 'px; bottom: 0; width: ' + (mine * K) + 'px; height: ' + Math.max(10, mine * K * 0.16) + 'px; border: 2px dashed #B23A12; box-sizing: border-box',
+      setMine: (e) => this.setState({ mine: e.target.value })
+    };
+  }
+}
+
+return Component;
+});
+DC.define('S1-Massstab-Logo-Dark', function () {
+
+const YACHTS = [
+  { id:'bt', sym:'Bt', name:'Breakthrough', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', kind:'motor' },
+  { id:'ko', sym:'Ko', name:'Koru', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', kind:'sail' },
+  { id:'rv', sym:'Rv', name:'REV Ocean', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', kind:'research' },
+  { id:'bl', sym:'Bl', name:'Blue', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', kind:'motor' },
+  { id:'vi', sym:'Vi', name:'Viva', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', kind:'motor' },
+  { id:'la', sym:'La', name:'Lana', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', kind:'motor' },
+  { id:'se', sym:'Se', name:'Sea Eagle II', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', kind:'sail' },
+  { id:'su', sym:'Su', name:'Sunreef 80 Eco', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+
+const K = 6.4, X0 = 56, H = 330;
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'bt', mine: 45 }; }
+  renderVals() {
+    const sorted = YACHTS.slice().sort((a, b) => b.lenN - a.lenN);
+    const shades = ['#24272C', '#2C3036', '#363A41', '#43474F', '#5A5F68', '#7B8088', '#A9ADB3', '#DAD8D2'];
+    const fleet = sorted.map((y, i) => {
+      const w = y.lenN * K, h = Math.min(H, w * PROFILE[y.kind].r);
+      const on = y.id === this.state.sel;
+      return { d: PROFILE[y.kind].d, fill: on ? '#E4572E' : shades[i], style: 'position: absolute; left: ' + X0 + 'px; bottom: 0; width: ' + w + 'px; height: ' + h + 'px' };
+    });
+    const bows = YACHTS.slice().sort((a, b) => a.lenN - b.lenN);
+    const labels = bows.map((y, i) => {
+      const on = y.id === this.state.sel;
+      return { name: y.name, len: y.len, pick: () => this.setState({ sel: y.id }),
+        style: 'position: absolute; left: ' + Math.min(y.lenN * K - 8, 1050) + 'px; top: ' + (i % 2 ? 56 : 26) + 'px; min-height: 28px; padding: 2px 6px 2px 8px; border: 0; border-left: 2px solid ' + (on ? '#E4572E' : '#ECEAE4') + '; background: ' + (on ? '#ECEAE4' : 'transparent') + '; color: ' + (on ? '#121417' : '#ECEAE4') + '; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer' };
+    });
+    const ticks = [0, 25, 50, 75, 100, 125, 150, 175].map((m) => ({ label: m + ' m', style: 'position: absolute; left: ' + (m * K) + 'px; top: 0; height: 18px; border-left: 1px solid #ECEAE4; padding-left: 4px' }));
+    const sel = YACHTS.find((y) => y.id === this.state.sel);
+    const mine = Number(this.state.mine) || 0;
+    const r = sel.lenN / 24;
+    return {
+      fleet, labels, ticks, sel, mine,
+      ratio: (r).toFixed(1).replace('.', ',') + '× so lang wie die kleinste im Index',
+      showMine: mine > 0,
+      mineStyle: 'position: absolute; left: ' + X0 + 'px; bottom: 0; width: ' + (mine * K) + 'px; height: ' + Math.max(10, mine * K * 0.16) + 'px; border: 2px dashed #E4572E; box-sizing: border-box',
+      setMine: (e) => this.setState({ mine: e.target.value })
+    };
+  }
+}
+
+return Component;
+});
+
+const LIGHT = "S1-Massstab-Logo", DARK = "S1-Massstab-Logo-Dark";
+function apply(isDark) {
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('theme').textContent = isDark ? 'Helle Version' : 'Dunkle Version';
+  if (DARK) DC.reset(isDark ? DARK : LIGHT, {}); else DC.reset(LIGHT, { dark: isDark });
+}
+let isDark = localStorage.getItem('speer-dark') === '1';
+document.getElementById('theme').addEventListener('click', () => { isDark = !isDark; localStorage.setItem('speer-dark', isDark ? '1' : '0'); apply(isDark); });
+apply(isDark);
+
+</script>
+</body>
+</html>

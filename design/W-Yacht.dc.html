@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Breakthrough – Speer-Yachts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; min-height: 100vh">
+  <dc-import name="W-Header" active="katalog" dark="{{dark}}" hint-size="100%,90px"></dc-import>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0; display: flex; flex-direction: column; gap: 14px">
+    <nav aria-label="Brotkrumen" style="font-size: 14px; color: {{t.muted}}"><a href="W-Katalog.dc.html" style="color: {{t.muted}}">Katalog</a> / <a href="W-Werft.dc.html" style="color: {{t.muted}}">Feadship</a> / Breakthrough</nav>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; justify-content: space-between">
+      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(56px, 9vw, 132px); line-height: .88">Breakthrough</h1>
+      <div style="display: flex; gap: 32px; flex-wrap: wrap; padding-bottom: 10px">
+        <div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: {{t.muted}}">Länge</span><span style="font-size: 32px; font-weight: 800; font-stretch: 70%; color: {{t.acc}}">118,8 m</span></div>
+        <div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: {{t.muted}}">Stapellauf</span><span style="font-size: 32px; font-weight: 800; font-stretch: 70%">2024</span></div>
+        <div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: {{t.muted}}">Werft</span><span style="font-size: 32px; font-weight: 800; font-stretch: 70%">Feadship</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Größenvergleich" style="max-width: 1280px; margin: 0 auto; padding: 32px 40px 0">
+    <div style="position: relative; height: 240px; border-bottom: 2px solid {{t.acc}}">
+      <sc-for list="{{stage}}" as="s" hint-placeholder-count="4">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="{{s.style}}"><path d="{{s.d}}" fill="{{s.fill}}"></path></svg>
+      </sc-for>
+    </div>
+    <div style="position: relative; height: 22px">
+      <sc-for list="{{ticks}}" as="k" hint-placeholder-count="9"><span style="{{k.style}}">{{k.label}}</span></sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; padding-top: 20px">
+      <sc-for list="{{legend}}" as="l" hint-placeholder-count="4">
+        <span style="display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: {{t.para}}"><span style="{{l.dot}}"></span>{{l.label}}</span>
+      </sc-for>
+      <label style="margin-left: auto; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.ink}}">Ihre Yacht daneben (Länge in m)
+        <input type="number" min="5" max="150" value="{{mine}}" onChange="{{setMine}}" aria-label="Länge Ihrer Yacht in Metern" style="width: 180px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 16px; background: transparent; color: {{t.ink}}; border: 1px solid {{t.ink}}">
+      </label>
+    </div>
+    <p style="margin: 16px 0 0; font-size: 17px; color: {{t.para}}">{{ratio}}</p>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="flex: 1 1 520px; display: flex; flex-direction: column">
+      <h2 style="margin: 0 0 16px; font-weight: 800; font-stretch: 70%; font-size: 40px">Datenblatt</h2>
+      <sc-for list="{{sheet}}" as="r" hint-placeholder-count="12">
+        <div style="display: flex; gap: 24px; padding: 12px 0; border-top: 1px solid {{t.line}}; font-size: 16px">
+          <span style="flex: 0 0 200px; color: {{t.muted}}">{{r.k}}</span>
+          <span style="{{r.style}}">{{r.v}}</span>
+        </div>
+      </sc-for>
+      <p style="margin: 16px 0 0; font-size: 14px; color: {{t.muted}}"><span style="color: {{t.acc}}; font-weight: 700">[offen]</span> = noch keine belastbare Quelle. <a href="W-Methode.dc.html" style="color: {{t.ink}}">Wie wir prüfen</a></p>
+    </div>
+    <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px">Energiesystem</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">Flüssigwasserstoff wird an Bord gelagert und in Brennstoffzellen zu Strom gewandelt. Laut Werft reicht das für den Hotelbetrieb vor Anker; für lange Überfahrten bleibt ein Diesel-elektrischer Antrieb.</p>
+      <sc-for list="{{energy}}" as="e" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid {{t.line}}; background: {{t.surf}}">
+          <span style="font-size: 13px; color: {{t.muted}}">{{e.k}}</span>
+          <span style="{{e.style}}">{{e.v}}</span>
+        </div>
+      </sc-for>
+      <h3 style="margin: 24px 0 0; font-size: 18px">Quellen</h3>
+      <ol style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: {{t.para}}">
+        <li>[Quelle 1: Werftangabe, Pressemitteilung, Datum]</li>
+        <li>[Quelle 2: Klassifikationsgesellschaft, Register]</li>
+        <li>[Quelle 3: Fachpresse, Datum]</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 96px">
+    <h2 style="margin: 0 0 8px; font-weight: 800; font-stretch: 70%; font-size: 40px">In der Nähe im Index</h2>
+    <sc-for list="{{near}}" as="n" hint-placeholder-count="3">
+      <a href="W-Yacht.dc.html" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid {{t.line}}; color: {{t.ink}}; text-decoration: none">
+        <span style="font-size: 24px; font-weight: 800; font-stretch: 70%; min-width: 200px">{{n.name}}</span>
+        <span style="font-size: 15px; color: {{t.muted}}; min-width: 140px">{{n.yard}}</span>
+        <span style="font-size: 17px; font-weight: 700; color: {{t.acc}}">{{n.len}}</span>
+        <span style="font-size: 15px; color: {{t.para}}">{{n.diff}}</span>
+        <span style="margin-left: auto; font-size: 15px; font-weight: 600">Datenblatt →</span>
+      </a>
+    </sc-for>
+    <a href="W-Vergleich.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin-top: 24px; background: {{t.ink}}; color: {{t.onInk}}; font-weight: 600; text-decoration: none">Breakthrough vergleichen</a>
+  </section>
+
+  <dc-import name="W-Footer" dark="{{dark}}" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2700}}'>
+const THEME = (dark) => dark
+  ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
+  : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
+const WERFTEN = [
+  { id:'feadship', name:'Feadship', land:'Niederlande' },
+  { id:'oceanco', name:'Oceanco', land:'Niederlande' },
+  { id:'royalhuisman', name:'Royal Huisman', land:'Niederlande' },
+  { id:'luerssen', name:'Lürssen', land:'Deutschland' },
+  { id:'benetti', name:'Benetti', land:'Italien' },
+  { id:'vard', name:'Vard', land:'Norwegen' },
+  { id:'sunreef', name:'Sunreef Yachts', land:'Polen' }
+];
+const YACHTS = [
+  { id:'bt', name:'Breakthrough', werft:'feadship', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', type:'Motoryacht', kind:'motor' },
+  { id:'ko', name:'Koru', werft:'oceanco', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'rv', name:'REV Ocean', werft:'vard', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', type:'Forschungs- & Expeditionsyacht', kind:'research' },
+  { id:'bl', name:'Blue', werft:'luerssen', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', type:'Motoryacht', kind:'motor' },
+  { id:'vi', name:'Viva', werft:'feadship', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'la', name:'Lana', werft:'benetti', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'se', name:'Sea Eagle II', werft:'royalhuisman', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'su', name:'Sunreef 80 Eco', werft:'sunreef', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', type:'Katamaran', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+const MAXLEN = 200;
+const OPEN = '[offen]';
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mine: 45 }; }
+  renderVals() {
+    const dark = !!this.props.dark, t = THEME(dark);
+    const by = (id) => YACHTS.find((y) => y.id === id);
+    const bt = by('bt');
+    const mine = Math.max(5, Math.min(150, Number(this.state.mine) || 0));
+    const scale = 150;
+    const shape = (len, kind, fill, z) => ({ d: PROFILE[kind].d, fill,
+      style: 'position: absolute; left: 0; bottom: 0; z-index: ' + z + '; width: ' + (len / scale * 100) + '%; height: ' + Math.min(236, Math.round(len * 10 * PROFILE[kind].r * 1.4 / 1.6)) + 'px' });
+    const stage = [shape(127, 'sail', t.ghost, 1), shape(94, 'motor', t.shades[3], 2), shape(bt.lenN, 'motor', t.acc, 3), shape(mine, 'motor', t.ink, 4)];
+    const sw = (c) => 'display: inline-block; width: 14px; height: 14px; background: ' + c;
+    const sheet = [
+      ['Typ', 'Motoryacht'], ['Werft', 'Feadship, Niederlande'], ['Länge', '118,8 m'], ['Breite', OPEN], ['Tiefgang', OPEN],
+      ['Bruttoraumzahl', OPEN], ['Stapellauf', '2024'], ['Antrieb', 'Wasserstoff-Brennstoffzelle + Batterie, Diesel-elektrisch'],
+      ['Höchstgeschwindigkeit', OPEN], ['Reichweite', OPEN], ['Gäste / Crew', OPEN], ['Design', OPEN]
+    ].map(([k, v]) => ({ k, v, style: 'flex: 1; font-weight: ' + (v === OPEN ? '700' : '500') + '; color: ' + (v === OPEN ? t.acc : t.ink) }));
+    const energy = [['Speicher', 'Flüssigwasserstoff (LH₂), Menge ' + OPEN], ['Wandler', 'Brennstoffzellen, Leistung ' + OPEN], ['Emissionsfrei vor Anker', 'bis zu ' + OPEN + ' Tage']]
+      .map(([k, v]) => ({ k, v, style: 'font-size: 17px; font-weight: 600; color: ' + (v.includes(OPEN) ? t.acc : t.ink) }));
+    const near = ['ko', 'la', 'vi'].map(by).map((y) => { const d = Math.round((y.lenN - bt.lenN) * 10) / 10; return { ...y, diff: (d > 0 ? '+' : '−') + String(Math.abs(d)).replace('.', ',') + ' m gegenüber Breakthrough' }; });
+    const pct = Math.round(mine / bt.lenN * 100);
+    return {
+      dark, t, stage, sheet, energy, near, mine,
+      setMine: (e) => this.setState({ mine: e.target.value }),
+      ratio: 'Ihre Yacht mit ' + String(mine).replace('.', ',') + ' m hat ' + pct + ' % der Länge von Breakthrough.',
+      legend: [{ label: 'Breakthrough 118,8 m', dot: sw(t.acc) }, { label: 'Koru 127 m', dot: sw(t.ghost) }, { label: 'Viva 94 m', dot: sw(t.shades[3]) }, { label: 'Ihre Yacht', dot: sw(t.ink) }],
+      ticks: [0, 25, 50, 75, 100, 125].map((m) => ({ label: m + ' m', style: 'position: absolute; top: 4px; left: ' + (m / scale * 100) + '%; font-size: 11px; color: ' + t.muted + '; border-left: 1px solid ' + t.ink + '; padding-left: 4px' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
