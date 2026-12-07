@@ -13,9 +13,3 @@ python3 tools/build.py
 Lokal ansehen: `python3 -m http.server -d docs` und http://localhost:8000 öffnen.
 
 Hinweis: Inhalte mit `[offen]` und alle Angaben in eckigen Klammern (Impressum, Datenschutz) sind Platzhalter und müssen vor einer echten Veröffentlichung ersetzt und rechtlich geprüft werden.
-
----
-
-## ☁️ Catch a Cloud (Roblox-Spiel)
-
-Im Ordner [`catch-a-cloud/`](catch-a-cloud/) liegt ein komplettes Roblox-Spiel. Die Anleitung steht in [`catch-a-cloud/README.md`](catch-a-cloud/README.md).
