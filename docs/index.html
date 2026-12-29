@@ -36,7 +36,7 @@ body{margin:0}</style>
           <span style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .85">Speer-Yachts · {{y.stand}}</span>
           <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(72px, 12vw, 176px); line-height: .82; letter-spacing: -.01em">{{y.name}}</h1>
         </div>
-        <span style="font-size: 20px; font-weight: 600; padding-bottom: 12px">{{y.len}} Motoryacht · zwei Varianten</span>
+        <span style="font-size: 20px; font-weight: 600; padding-bottom: 12px">{{y.len}} Motoryacht · Halbgleiter</span>
       </div>
     </div>
   </section>
@@ -83,26 +83,19 @@ body{margin:0}</style>
     </div>
   </section>
 
-  <section aria-label="Zwei Varianten" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0">
-    <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 20px">
-      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Zwei Varianten, eine Entscheidung offen</h2>
-      <span style="font-size: 14px; color: {{t.muted}}">Beide mit 7,5 m Rumpfbreite, beide stabil nach IMO IS-Code 2008</span>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
-      <template data-for="{{vars}}" data-as="v">
-        <div style="display: flex; flex-direction: column; background: {{t.surf}}">
-          <img src="{{v.img}}" alt="{{v.alt}}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; background: #000000">
-          <div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 28px 28px">
-            <span style="font-weight: 800; font-stretch: 70%; font-size: 32px; line-height: 1"><span style="color: {{t.acc}}">{{v.id}}</span> {{v.name}}</span>
-            <span style="font-size: 16px; line-height: 1.55; color: {{t.para}}">{{v.text}}</span>
-            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid {{t.line}}; padding-top: 14px">
-              <template data-for="{{v.nums}}" data-as="n">
-                <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; font-weight: 800; font-stretch: 70%">{{n.v}}</span><span style="font-size: 13px; color: {{t.muted}}">{{n.k}}</span></div>
-              </template>
-            </div>
-          </div>
+  <section aria-label="Rumpf und Antrieb" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0">
+    <div style="display: flex; flex-wrap: wrap; background: {{t.surf}}">
+      <img src="{{va.img}}" alt="Rumpf der Tinker von schräg unten mit flachem Boden, Kimmkante und drei Propellern" loading="lazy" style="flex: 1.3 1 480px; min-width: 0; display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; background: #000000">
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px; padding: 32px 36px">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.acc}}">Variante A · festgelegt</span>
+        <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Ein schneller Halbgleiter</h2>
+        <span style="font-size: 17px; line-height: 1.55; color: {{t.para}}">{{va.hull}} {{va.tag}}</span>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid {{t.line}}; padding-top: 14px">
+          <template data-for="{{va.nums}}" data-as="n">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 24px; font-weight: 800; font-stretch: 70%">{{n.v}}</span><span style="font-size: 13px; color: {{t.muted}}">{{n.k}}</span></div>
+          </template>
         </div>
-      </template>
+      </div>
     </div>
     <p style="margin: 16px 0 0; font-size: 14px; color: {{t.muted}}">{{note}} <a href="yacht.html" style="color: {{t.ink}}">Alle technischen Daten</a></p>
   </section>
@@ -256,8 +249,7 @@ class Component extends DCLogic {
         D('night', '21:30', 'Vor Anker', 'Die Yacht nachts vor Anker mit leuchtendem Pool'),
         D('master', '23:00', 'Eignerkabine', 'Eignerkabine mit Doppelbett und Rumpffenster')
       ],
-      vars: ['A', 'B'].map((k) => { const v = VARIANTS[k]; return { ...v, img: IMG['hull-' + k], alt: 'Rumpf von Variante ' + k + ' von schräg unten',
-        nums: [{ v: v.speed, k: 'Höchstgeschw.' }, { v: v.range, k: 'Reichweite Marsch' }, { v: v.poolSpec[0][1].split(' ×')[0] + ' m', k: 'Poolbreite' }] }; }),
+      va: { ...VARIANTS.A, img: IMG['hull-A'], nums: [{ v: '30,7 kn', k: 'Höchstgeschw.' }, { v: '430 sm', k: 'Reichweite Marsch' }, { v: '3 × 1.939 kW', k: 'Antrieb' }] },
       context: 'Mit ' + y.len + ' ist ' + y.name + ' eine der kompaktesten Yachten im Index: länger als ' + below.name + ' (' + below.len + '), kürzer als ' + above.name + ' (' + above.len + ') und alle übrigen.'
     };
   }

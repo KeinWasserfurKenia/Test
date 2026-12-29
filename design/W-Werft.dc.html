@@ -19,7 +19,7 @@
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
       <span style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: {{t.muted}}">Entwicklung · Stand {{date}}</span>
       <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(56px, 8vw, 112px); line-height: .88">Vom Modell zur Yacht</h1>
-      <p style="margin: 8px 0 0; font-size: 19px; line-height: 1.5; color: {{t.para}}">Tinker begann als Modell in Tinkercad und wurde in Blender ausgearbeitet. Die Stabilitätsrechnung hat den Entwurf grundlegend verändert. Jetzt steht die Wahl der Variante an.</p>
+      <p style="margin: 8px 0 0; font-size: 19px; line-height: 1.5; color: {{t.para}}">Tinker begann als Modell in Tinkercad und wurde in Blender ausgearbeitet. Die Stabilitätsrechnung hat den Entwurf grundlegend verändert. Entschieden ist: Tinker wird als Halbgleiter gebaut, Variante A.</p>
     </div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); border-top: 1px solid {{t.ink}}">
       <sc-for list="{{facts}}" as="f" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 0 0"><span style="font-size: 13px; color: {{t.muted}}">{{f.k}}</span><span style="font-size: 18px; font-weight: 700">{{f.v}}</span></div></sc-for>
@@ -43,7 +43,7 @@
     <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px">
       <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Warum 7,5 Meter</h2>
       <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{t.para}}">Der erste Entwurf war an Deck 6,3 m breit, an der Wasserlinie 5,85 m. Mit vollem Pool wäre er gekentert: Die metazentrische Höhe GM lag bei −0,29 m. Erst der breitere Rumpf, ein schmalerer Pool oder Ballast im Kiel machen ihn stabil.</p>
-      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{t.para}}">Heute: kleinstes GM 1,67 m bei Variante A, 0,67 m bei B. Zwei Seakeeper-40-Gyros dämpfen das Rollen.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{t.para}}">Gewählt ist Variante A mit einem kleinsten GM von 1,67 m; der verworfene Verdränger B lag bei 0,67 m. Zwei Seakeeper-40-Gyros dämpfen das Rollen.</p>
     </div>
     <div style="flex: 1.2 1 460px; display: flex; flex-direction: column; gap: 10px" role="img" aria-label="{{gmLabel}}">
       <span style="font-size: 14px; color: {{t.muted}}">Kleinstes GM in Metern, alle Ladefälle</span>
@@ -152,8 +152,8 @@ const STEPS = [
   { name: 'Modell', state: 'done', text: 'Rumpf, drei Decks und Pool als Modell in Tinkercad.' },
   { name: 'Ausarbeitung', state: 'done', text: 'Materialien, Innenräume und Renderings in Blender Cycles; Generalplan mit drei Decks.' },
   { name: 'Stabilität', state: 'done', text: 'Rechnung nach IMO IS-Code 2008, Rumpf auf 7,5 m verbreitert, Varianten A und B ausgelegt.' },
-  { name: 'Entscheidung', state: 'now', text: 'A oder B, offener Pool oder Trennwand, Wasserballast ja oder nein.' },
-  { name: 'Überarbeitung', state: 'next', text: '3D-Modell auf 7,5 m, neue Renderings, Generalplan auf 7,5 m und 4-m-Pool.' },
+  { name: 'Entscheidung', state: 'done', text: 'Variante A: Halbgleiter aus Aluminium mit 4-m-Pool. B, der Verdränger, ist verworfen.' },
+  { name: 'Überarbeitung', state: 'now', text: '3D-Modell auf 7,5 m, neue Renderings, Generalplan auf 7,5 m und 4-m-Pool.' },
   { name: 'Prüfung', state: 'next', text: 'Entwurf und Rechnung von einem Schiffbauer prüfen lassen.' }
 ];
 class Component extends DCLogic {
@@ -161,17 +161,17 @@ class Component extends DCLogic {
     const dark = !!this.props.dark, t = THEME(dark);
     const L = { done: 'Erledigt', now: 'Jetzt', next: 'Danach' };
     const min = -0.5, max = 2.0, pct = (x) => (x - min) / (max - min) * 100, zero = pct(0);
-    const G = [['Erster Entwurf, Pool voll', -0.29], ['Variante A', 1.67], ['Variante B', 0.67]];
+    const G = [['Erster Entwurf, Pool voll', -0.29], ['Variante A', 1.67], ['Variante B, verworfen', 0.67]];
     return {
       dark, t, note: MODEL_NOTE, date: '18.12.2026', zero,
       facts: [{ k: 'Entwurf', v: 'Tinkercad' }, { k: 'Ausarbeitung', v: 'Blender Cycles' }, { k: 'Regelwerk', v: 'IMO IS-Code 2008' }, { k: 'Werft', v: 'noch offen' }],
       steps: STEPS.map((s) => ({ ...s, state: L[s.state], c: s.state === 'next' ? t.muted : t.acc,
         bar: (s.state === 'next' ? '1px dashed ' + t.line : (s.state === 'now' ? '4px solid ' + t.acc : '4px solid ' + t.ink)) })),
       gm: G.map(([k, x]) => ({ k, v: (x < 0 ? '−' : '') + Math.abs(x).toFixed(2).replace('.', ',') + ' m',
-        l: x < 0 ? pct(x) : zero, w: Math.abs(pct(x) - zero), tl: x < 0 ? zero : pct(x), c: x < 0 ? t.muted : t.acc })),
-      gmLabel: 'Kleinstes GM: erster Entwurf minus 0,29 m, Variante A 1,67 m, Variante B 0,67 m',
+        l: x < 0 ? pct(x) : zero, w: Math.abs(pct(x) - zero), tl: x < 0 ? zero : pct(x), c: x < 0 || k.includes('verworfen') ? t.muted : t.acc })),
+      gmLabel: 'Kleinstes GM: erster Entwurf minus 0,29 m, Variante A 1,67 m, verworfene Variante B 0,67 m',
       open: [
-        { k: 'Entscheiden', v: 'Variante A oder B' }, { k: 'Entscheiden', v: 'Pool offen oder mit Trennwand, Wasserballast ja oder nein' },
+        { k: 'Entscheiden', v: 'Pool offen oder mit Trennwand' }, { k: 'Entscheiden', v: 'Letzter IMO-Fall: 10 t Wasserballast oder leichterer Aufbau' },
         { k: 'Modell', v: 'Rumpf im 3D-Modell auf 7,5 m verbreitern und neu rendern' }, { k: 'Modell', v: 'Zwei Wände der Vordeck-Lounge in Blender entfernen' },
         { k: 'Plan', v: 'Generalplan auf 7,5 m und 4-m-Pool anpassen' }, { k: 'Rechnung', v: 'Windfläche berechnen' },
         { k: 'Prüfung', v: 'Prüfung durch einen Schiffbauer' }

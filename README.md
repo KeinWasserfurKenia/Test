@@ -1,6 +1,6 @@
 # Speer-Yachts · Website-Demo
 
-Statische Demo der Website von Speer-Yachts. Im Mittelpunkt steht der eigene Entwurf, die 36,4-m-Motoryacht Tinker: Renderings, Generalplan, die Varianten A (Halbgleiter) und B (Verdränger) und der Projektstand.
+Statische Demo der Website von Speer-Yachts. Im Mittelpunkt steht der eigene Entwurf, die 36,4-m-Motoryacht Tinker: Renderings, Generalplan, technische Daten der festgelegten Variante A (Halbgleiter) und der Projektstand.
 
 - `docs/`: fertige Seiten für GitHub Pages (Start, Die Yacht, Entwicklung, Im Kontext, Methode, Kontakt, Impressum, Datenschutz)
 - `design/`: die Design-Vorlagen (`*.dc.html`), aus denen die Seiten gebaut werden
