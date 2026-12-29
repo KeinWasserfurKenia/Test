@@ -53,7 +53,7 @@ body{margin:0}</style>
     </template>
     <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 16px">
       <a href="kontakt.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: {{t.ink}}; color: {{t.onInk}}; font-weight: 600; text-decoration: none">Quelle oder Korrektur einreichen</a>
-      <a href="katalog.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid {{t.ink}}; color: {{t.ink}}; font-weight: 600; text-decoration: none">Zum Katalog</a>
+      <a href="kontext.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid {{t.ink}}; color: {{t.ink}}; font-weight: 600; text-decoration: none">Zum Katalog</a>
     </div>
   </section>
 
@@ -72,7 +72,7 @@ body{margin:0}</style>
         <a href="{{l.href}}" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
       </template>
     </nav>
-    <a href="kontakt.html" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border: 1px solid {{t.ink}}; color: {{t.ink}}; text-decoration: none; font-size: 14px; font-weight: 600">Quelle einreichen</a>
+    <a href="kontakt.html" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: {{t.ink}}; color: {{t.onInk}}; text-decoration: none; font-size: 14px; font-weight: 600">Besichtigung anfragen</a>
   </div>
 </header>
 </template>
@@ -81,30 +81,19 @@ body{margin:0}</style>
   <div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 12px">
       <img src="assets/speer-logo-metall-600.png" alt="Speer-Yachts" style="width: 72px; height: auto">
-      <span style="font-size: 14px; line-height: 1.5; color: {{t.para}}">Die modernsten Yachten, alle im selben Maßstab.</span>
-      <span style="font-size: 13px; color: {{t.muted}}">Stand: 04.12.2026</span>
+      <span style="font-size: 14px; line-height: 1.5; color: {{t.para}}">{{name}} · eine Yacht von Speer-Yachts.</span>
+      <span style="font-size: 13px; color: {{t.muted}}">Liegeplatz: [Hafen]</span>
     </div>
-    <nav aria-label="Index" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Index</span>
-      <a href="katalog.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Katalog</a>
-      <a href="werft.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Werften</a>
-      <a href="vergleich.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Vergleich</a>
-    </nav>
-    <nav aria-label="Über" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Über</span>
-      <a href="methode.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Methode</a>
-      <a href="kontakt.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Kontakt</a>
-      <a href="kontakt.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Quelle einreichen</a>
-    </nav>
-    <nav aria-label="Rechtliches" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Rechtliches</span>
-      <a href="impressum.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Impressum</a>
-      <a href="datenschutz.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Datenschutz</a>
-    </nav>
+    <template data-for="{{cols}}" data-as="c">
+      <nav aria-label="{{c.h}}" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">{{c.h}}</span>
+        <template data-for="{{c.links}}" data-as="l"><a href="{{l.href}}" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">{{l.label}}</a></template>
+      </nav>
+    </template>
   </div>
   <div style="max-width: 1280px; margin: 0 auto; padding: 16px 40px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: {{t.muted}}; border-top: 1px solid {{t.line}}">
     <span>© 2026 Speer-Yachts</span>
-    <span>Profile schematisch, Längen maßstäblich · Werte ohne Quelle stehen als [offen]</span>
+    <span>Profile schematisch, Längen maßstäblich · Angaben in [Klammern] sind Platzhalter</span>
   </div>
 </footer>
 </template>
@@ -195,18 +184,20 @@ const PROFILE = {
 };
 const MAXLEN = 200;
 const OPEN = '[offen]';
+PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
+const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const PH = (v) => typeof v === 'string' && v.includes('[');
 
 const LINKS = [
-  { id:'katalog', label:'Katalog', href:'W-Katalog.dc.html' },
-  { id:'werften', label:'Werften', href:'W-Werft.dc.html' },
-  { id:'vergleich', label:'Vergleich', href:'W-Vergleich.dc.html' },
-  { id:'methode', label:'Methode', href:'W-Methode.dc.html' },
-  { id:'kontakt', label:'Kontakt', href:'W-Kontakt.dc.html' }
+  { id:'yacht', label:'Die Yacht', href:'yacht.html' },
+  { id:'bau', label:'Bau', href:'bau.html' },
+  { id:'kontext', label:'Im Kontext', href:'kontext.html' },
+  { id:'kontakt', label:'Kontakt', href:'kontakt.html' }
 ];
 class Component extends DCLogic {
   renderVals() {
     const t = THEME(!!this.props.dark);
-    const act = this.props.active ?? 'katalog';
+    const act = this.props.active ?? 'start';
     return { t, links: LINKS.map((l) => ({ ...l, current: l.id === act ? 'page' : 'false',
       style: 'min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; color: ' + t.ink + '; border-bottom: 2px solid ' + (l.id === act ? t.acc : 'transparent') })) };
   }
@@ -246,9 +237,20 @@ const PROFILE = {
 };
 const MAXLEN = 200;
 const OPEN = '[offen]';
+PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
+const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const PH = (v) => typeof v === 'string' && v.includes('[');
 
 class Component extends DCLogic {
-  renderVals() { return { t: THEME(!!this.props.dark) }; }
+  renderVals() {
+    const t = THEME(!!this.props.dark);
+    const L = (label, href) => ({ label, href });
+    return { t, name: SPEER.name, cols: [
+      { h: 'Die Yacht', links: [L('Übersicht', 'index.html'), L('Datenblatt & Decks', 'yacht.html'), L('Bau', 'bau.html')] },
+      { h: 'Kontext', links: [L('Moderne Yachten', 'kontext.html'), L('Methode', 'methode.html'), L('Kontakt', 'kontakt.html')] },
+      { h: 'Rechtliches', links: [L('Impressum', 'impressum.html'), L('Datenschutz', 'datenschutz.html')] }
+    ] };
+  }
 }
 
 return Component;

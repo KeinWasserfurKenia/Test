@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Fußzeile</title>
+<title>Fußzeile – Speer-Yachts</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -16,30 +16,19 @@
   <div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 12px">
       <img src="/_blob/55d4ad09fc8b00d08dbbaa82bdea6024" alt="Speer-Yachts" style="width: 72px; height: auto">
-      <span style="font-size: 14px; line-height: 1.5; color: {{t.para}}">Die modernsten Yachten, alle im selben Maßstab.</span>
-      <span style="font-size: 13px; color: {{t.muted}}">Stand: 04.12.2026</span>
+      <span style="font-size: 14px; line-height: 1.5; color: {{t.para}}">{{name}} · eine Yacht von Speer-Yachts.</span>
+      <span style="font-size: 13px; color: {{t.muted}}">Liegeplatz: [Hafen]</span>
     </div>
-    <nav aria-label="Index" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Index</span>
-      <a href="W-Katalog.dc.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Katalog</a>
-      <a href="W-Werft.dc.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Werften</a>
-      <a href="W-Vergleich.dc.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Vergleich</a>
-    </nav>
-    <nav aria-label="Über" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Über</span>
-      <a href="W-Methode.dc.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Methode</a>
-      <a href="W-Kontakt.dc.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Kontakt</a>
-      <a href="W-Kontakt.dc.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Quelle einreichen</a>
-    </nav>
-    <nav aria-label="Rechtliches" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">Rechtliches</span>
-      <a href="W-Impressum.dc.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Impressum</a>
-      <a href="W-Datenschutz.dc.html" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">Datenschutz</a>
-    </nav>
+    <sc-for list="{{cols}}" as="c" hint-placeholder-count="3">
+      <nav aria-label="{{c.h}}" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{t.muted}}">{{c.h}}</span>
+        <sc-for list="{{c.links}}" as="l" hint-placeholder-count="3"><a href="{{l.href}}" style="color: {{t.ink}}; text-decoration: none; min-height: 28px">{{l.label}}</a></sc-for>
+      </nav>
+    </sc-for>
   </div>
   <div style="max-width: 1280px; margin: 0 auto; padding: 16px 40px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: {{t.muted}}; border-top: 1px solid {{t.line}}">
     <span>© 2026 Speer-Yachts</span>
-    <span>Profile schematisch, Längen maßstäblich · Werte ohne Quelle stehen als [offen]</span>
+    <span>Profile schematisch, Längen maßstäblich · Angaben in [Klammern] sind Platzhalter</span>
   </div>
 </footer>
 </x-dc>
@@ -74,9 +63,20 @@ const PROFILE = {
 };
 const MAXLEN = 200;
 const OPEN = '[offen]';
+PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
+const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const PH = (v) => typeof v === 'string' && v.includes('[');
 
 class Component extends DCLogic {
-  renderVals() { return { t: THEME(!!this.props.dark) }; }
+  renderVals() {
+    const t = THEME(!!this.props.dark);
+    const L = (label, href) => ({ label, href });
+    return { t, name: SPEER.name, cols: [
+      { h: 'Die Yacht', links: [L('Übersicht', 'W-Start.dc.html'), L('Datenblatt & Decks', 'W-Yacht.dc.html'), L('Bau', 'W-Werft.dc.html')] },
+      { h: 'Kontext', links: [L('Moderne Yachten', 'W-Katalog.dc.html'), L('Methode', 'W-Methode.dc.html'), L('Kontakt', 'W-Kontakt.dc.html')] },
+      { h: 'Rechtliches', links: [L('Impressum', 'W-Impressum.dc.html'), L('Datenschutz', 'W-Datenschutz.dc.html')] }
+    ] };
+  }
 }
 </script>
 </body>

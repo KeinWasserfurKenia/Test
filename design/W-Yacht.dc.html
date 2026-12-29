@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Breakthrough – Speer-Yachts</title>
+<title>Die Yacht – Speer-Yachts</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -13,38 +13,38 @@
 <style>body{margin:0}</style>
 </helmet>
 <div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; min-height: 100vh">
-  <dc-import name="W-Header" active="katalog" dark="{{dark}}" hint-size="100%,90px"></dc-import>
+  <dc-import name="W-Header" active="yacht" dark="{{dark}}" hint-size="100%,90px"></dc-import>
 
-  <section style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0; display: flex; flex-direction: column; gap: 14px">
-    <nav aria-label="Brotkrumen" style="font-size: 14px; color: {{t.muted}}"><a href="W-Katalog.dc.html" style="color: {{t.muted}}">Katalog</a> / <a href="W-Werft.dc.html" style="color: {{t.muted}}">Feadship</a> / Breakthrough</nav>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; justify-content: space-between">
-      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(56px, 9vw, 132px); line-height: .88">Breakthrough</h1>
-      <div style="display: flex; gap: 32px; flex-wrap: wrap; padding-bottom: 10px">
-        <div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: {{t.muted}}">Länge</span><span style="font-size: 32px; font-weight: 800; font-stretch: 70%; color: {{t.acc}}">118,8 m</span></div>
-        <div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: {{t.muted}}">Stapellauf</span><span style="font-size: 32px; font-weight: 800; font-stretch: 70%">2024</span></div>
-        <div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: {{t.muted}}">Werft</span><span style="font-size: 32px; font-weight: 800; font-stretch: 70%">Feadship</span></div>
-      </div>
+  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: {{t.muted}}">Die Yacht</span>
+      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(56px, 9vw, 132px); line-height: .88">{{y.name}}</h1>
+    </div>
+    <div style="display: flex; gap: 32px; flex-wrap: wrap; padding-bottom: 10px">
+      <sc-for list="{{top}}" as="f" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: {{t.muted}}">{{f.k}}</span><span style="{{f.style}}">{{f.v}}</span></div>
+      </sc-for>
     </div>
   </section>
 
-  <section aria-label="Größenvergleich" style="max-width: 1280px; margin: 0 auto; padding: 32px 40px 0">
-    <div style="position: relative; height: 240px; border-bottom: 2px solid {{t.acc}}">
-      <sc-for list="{{stage}}" as="s" hint-placeholder-count="4">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="{{s.style}}"><path d="{{s.d}}" fill="{{s.fill}}"></path></svg>
-      </sc-for>
+  <section aria-label="Decks" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0">
+    <div style="position: relative; height: 260px; border-bottom: 3px solid {{t.acc}}">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Profil {{y.name}}, markiert: {{deck.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%">
+        <defs><clipPath id="hull"><path d="{{d}}"></path></clipPath></defs>
+        <path d="{{d}}" fill="{{t.acc}}"></path>
+        <rect x="0" y="{{deck.y0}}" width="100" height="{{bandH}}" fill="{{t.ink}}" fill-opacity="0.35" clip-path="url(#hull)"></rect>
+      </svg>
     </div>
-    <div style="position: relative; height: 22px">
-      <sc-for list="{{ticks}}" as="k" hint-placeholder-count="9"><span style="{{k.style}}">{{k.label}}</span></sc-for>
+    <div role="group" aria-label="Deck wählen" style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px">
+      <sc-for list="{{decks}}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.style}}">{{k.name}}</button></sc-for>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; padding-top: 20px">
-      <sc-for list="{{legend}}" as="l" hint-placeholder-count="4">
-        <span style="display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: {{t.para}}"><span style="{{l.dot}}"></span>{{l.label}}</span>
-      </sc-for>
-      <label style="margin-left: auto; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: {{t.ink}}">Ihre Yacht daneben (Länge in m)
-        <input type="number" min="5" max="150" value="{{mine}}" onChange="{{setMine}}" aria-label="Länge Ihrer Yacht in Metern" style="width: 180px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 16px; background: transparent; color: {{t.ink}}; border: 1px solid {{t.ink}}">
-      </label>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 24px 0 0">
+      <h2 style="margin: 0; flex: 1 1 260px; font-weight: 800; font-stretch: 70%; font-size: 36px; line-height: 1">{{deck.name}}</h2>
+      <div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 8px">
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{t.para}}">{{deck.text}}</p>
+        <span style="font-size: 14px; color: {{t.muted}}">{{deck.area}}</span>
+      </div>
     </div>
-    <p style="margin: 16px 0 0; font-size: 17px; color: {{t.para}}">{{ratio}}</p>
   </section>
 
   <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0; display: flex; flex-wrap: wrap; gap: 48px">
@@ -56,44 +56,38 @@
           <span style="{{r.style}}">{{r.v}}</span>
         </div>
       </sc-for>
-      <p style="margin: 16px 0 0; font-size: 14px; color: {{t.muted}}"><span style="color: {{t.acc}}; font-weight: 700">[offen]</span> = noch keine belastbare Quelle. <a href="W-Methode.dc.html" style="color: {{t.ink}}">Wie wir prüfen</a></p>
+      <p style="margin: 16px 0 0; font-size: 14px; color: {{t.muted}}">Werte in <span style="color: {{t.acc}}; font-weight: 700">[Klammern]</span> sind Platzhalter.</p>
     </div>
     <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px">
-      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px">Energiesystem</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">Flüssigwasserstoff wird an Bord gelagert und in Brennstoffzellen zu Strom gewandelt. Laut Werft reicht das für den Hotelbetrieb vor Anker; für lange Überfahrten bleibt ein Diesel-elektrischer Antrieb.</p>
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px">Energie</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">[Wie die Yacht angetrieben wird und woher der Strom an Bord kommt, in drei bis vier Sätzen.]</p>
       <sc-for list="{{energy}}" as="e" hint-placeholder-count="3">
         <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid {{t.line}}; background: {{t.surf}}">
           <span style="font-size: 13px; color: {{t.muted}}">{{e.k}}</span>
-          <span style="{{e.style}}">{{e.v}}</span>
+          <span style="font-size: 17px; font-weight: 600; color: {{t.acc}}">{{e.v}}</span>
         </div>
       </sc-for>
-      <h3 style="margin: 24px 0 0; font-size: 18px">Quellen</h3>
-      <ol style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: {{t.para}}">
-        <li>[Quelle 1: Werftangabe, Pressemitteilung, Datum]</li>
-        <li>[Quelle 2: Klassifikationsgesellschaft, Register]</li>
-        <li>[Quelle 3: Fachpresse, Datum]</li>
-      </ol>
     </div>
   </section>
 
-  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 96px">
-    <h2 style="margin: 0 0 8px; font-weight: 800; font-stretch: 70%; font-size: 40px">In der Nähe im Index</h2>
-    <sc-for list="{{near}}" as="n" hint-placeholder-count="3">
-      <a href="W-Yacht.dc.html" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid {{t.line}}; color: {{t.ink}}; text-decoration: none">
-        <span style="font-size: 24px; font-weight: 800; font-stretch: 70%; min-width: 200px">{{n.name}}</span>
-        <span style="font-size: 15px; color: {{t.muted}}; min-width: 140px">{{n.yard}}</span>
-        <span style="font-size: 17px; font-weight: 700; color: {{t.acc}}">{{n.len}}</span>
-        <span style="font-size: 15px; color: {{t.para}}">{{n.diff}}</span>
-        <span style="margin-left: auto; font-size: 15px; font-weight: 600">Datenblatt →</span>
-      </a>
-    </sc-for>
-    <a href="W-Vergleich.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin-top: 24px; background: {{t.ink}}; color: {{t.onInk}}; font-weight: 600; text-decoration: none">Breakthrough vergleichen</a>
+  <section aria-label="Bilder" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0">
+    <h2 style="margin: 0 0 16px; font-weight: 800; font-stretch: 70%; font-size: 40px">Bilder</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+      <sc-for list="{{photos}}" as="p" hint-placeholder-count="3">
+        <div style="aspect-ratio: 4 / 3; display: flex; align-items: end; padding: 16px; background: {{t.surf}}; border: 1px dashed {{t.ghost}}; font-size: 14px; color: {{t.muted}}">{{p}}</div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 96px; display: flex; flex-wrap: wrap; gap: 12px">
+    <a href="W-Kontakt.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: {{t.acc}}; color: #FFFFFF; font-weight: 700; text-decoration: none">Besichtigung anfragen</a>
+    <a href="W-Werft.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border: 1px solid {{t.ink}}; color: {{t.ink}}; font-weight: 600; text-decoration: none">Wie sie gebaut wird</a>
   </section>
 
   <dc-import name="W-Footer" dark="{{dark}}" hint-size="100%,300px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2600}}'>
 const THEME = (dark) => dark
   ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
   : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
@@ -124,34 +118,33 @@ const PROFILE = {
 };
 const MAXLEN = 200;
 const OPEN = '[offen]';
+PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
+const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const PH = (v) => typeof v === 'string' && v.includes('[');
 
+const DECKS = [
+  { id:'sonne', name:'Sonnendeck', y0:20, y1:34, text:'[Pool, Bar, Liegeflächen. Was man hier oben erlebt.]', area:'Fläche: [m²]' },
+  { id:'ober', name:'Oberdeck', y0:34, y1:52, text:'[Brücke, Salon mit Rundumblick, Eignerbereich.]', area:'Fläche: [m²]' },
+  { id:'haupt', name:'Hauptdeck', y0:52, y1:74, text:'[Hauptsalon, Speisebereich, Gästekabinen, Badeplattform am Heck.]', area:'Fläche: [m²]' },
+  { id:'unter', name:'Unterdeck', y0:74, y1:100, text:'[Crewbereich, Technik, Tender-Garage.]', area:'Fläche: [m²]' }
+];
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { mine: 45 }; }
+  constructor(p) { super(p); this.state = { deck: 'haupt' }; }
   renderVals() {
-    const dark = !!this.props.dark, t = THEME(dark);
-    const by = (id) => YACHTS.find((y) => y.id === id);
-    const bt = by('bt');
-    const mine = Math.max(5, Math.min(150, Number(this.state.mine) || 0));
-    const scale = 150;
-    const shape = (len, kind, fill, z) => ({ d: PROFILE[kind].d, fill,
-      style: 'position: absolute; left: 0; bottom: 0; z-index: ' + z + '; width: ' + (len / scale * 100) + '%; height: ' + Math.min(236, Math.round(len * 10 * PROFILE[kind].r * 1.4 / 1.6)) + 'px' });
-    const stage = [shape(127, 'sail', t.ghost, 1), shape(94, 'motor', t.shades[3], 2), shape(bt.lenN, 'motor', t.acc, 3), shape(mine, 'motor', t.ink, 4)];
-    const sw = (c) => 'display: inline-block; width: 14px; height: 14px; background: ' + c;
-    const sheet = [
-      ['Typ', 'Motoryacht'], ['Werft', 'Feadship, Niederlande'], ['Länge', '118,8 m'], ['Breite', OPEN], ['Tiefgang', OPEN],
-      ['Bruttoraumzahl', OPEN], ['Stapellauf', '2024'], ['Antrieb', 'Wasserstoff-Brennstoffzelle + Batterie, Diesel-elektrisch'],
-      ['Höchstgeschwindigkeit', OPEN], ['Reichweite', OPEN], ['Gäste / Crew', OPEN], ['Design', OPEN]
-    ].map(([k, v]) => ({ k, v, style: 'flex: 1; font-weight: ' + (v === OPEN ? '700' : '500') + '; color: ' + (v === OPEN ? t.acc : t.ink) }));
-    const energy = [['Speicher', 'Flüssigwasserstoff (LH₂), Menge ' + OPEN], ['Wandler', 'Brennstoffzellen, Leistung ' + OPEN], ['Emissionsfrei vor Anker', 'bis zu ' + OPEN + ' Tage']]
-      .map(([k, v]) => ({ k, v, style: 'font-size: 17px; font-weight: 600; color: ' + (v.includes(OPEN) ? t.acc : t.ink) }));
-    const near = ['ko', 'la', 'vi'].map(by).map((y) => { const d = Math.round((y.lenN - bt.lenN) * 10) / 10; return { ...y, diff: (d > 0 ? '+' : '−') + String(Math.abs(d)).replace('.', ',') + ' m gegenüber Breakthrough' }; });
-    const pct = Math.round(mine / bt.lenN * 100);
+    const dark = !!this.props.dark, t = THEME(dark), y = SPEER;
+    const deck = DECKS.find((k) => k.id === this.state.deck);
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; cursor: pointer; border: 1px solid ' + (on ? t.ink : t.line) + '; background: ' + (on ? t.ink : 'transparent') + '; color: ' + (on ? t.onInk : t.ink);
+    const val = (v, big) => 'font-weight: ' + (big ? 800 : (PH(v) ? 700 : 500)) + '; color: ' + (PH(v) ? t.acc : t.ink) + (big ? '; font-size: 32px; font-stretch: 70%' : '; flex: 1');
     return {
-      dark, t, stage, sheet, energy, near, mine,
-      setMine: (e) => this.setState({ mine: e.target.value }),
-      ratio: 'Ihre Yacht mit ' + String(mine).replace('.', ',') + ' m hat ' + pct + ' % der Länge von Breakthrough.',
-      legend: [{ label: 'Breakthrough 118,8 m', dot: sw(t.acc) }, { label: 'Koru 127 m', dot: sw(t.ghost) }, { label: 'Viva 94 m', dot: sw(t.shades[3]) }, { label: 'Ihre Yacht', dot: sw(t.ink) }],
-      ticks: [0, 25, 50, 75, 100, 125].map((m) => ({ label: m + ' m', style: 'position: absolute; top: 4px; left: ' + (m / scale * 100) + '%; font-size: 11px; color: ' + t.muted + '; border-left: 1px solid ' + t.ink + '; padding-left: 4px' }))
+      dark, t, y, deck, d: PROFILE.speer.d,
+      bandH: deck.y1 - deck.y0,
+      decks: DECKS.map((k) => ({ name: k.name, on: k.id === deck.id ? 'true' : 'false', style: chip(k.id === deck.id), pick: () => this.setState({ deck: k.id }) })),
+      top: [['Länge', y.len], ['Stapellauf', y.year], ['Werft', y.yard]].map(([k, v]) => ({ k, v, style: val(v, true) })),
+      sheet: [['Typ', y.type], ['Werft', y.yard], ['Design', '[Designbüro]'], ['Länge', y.len], ['Breite', '[m]'], ['Tiefgang', '[m]'], ['Bruttoraumzahl', '[GT]'],
+        ['Stapellauf', y.year], ['Antrieb', y.drive], ['Höchst- / Reisegeschwindigkeit', '[kn] / [kn]'], ['Reichweite', '[sm]'], ['Gäste / Crew', '[12] / [20]']]
+        .map(([k, v]) => ({ k, v, style: val(v, false) })),
+      energy: [{ k: 'Antrieb', v: y.drive }, { k: 'Energiespeicher', v: '[Batterie, kWh]' }, { k: 'Leise vor Anker', v: '[Stunden ohne Generator]' }],
+      photos: ['[Foto: Außenansicht von Steuerbord]', '[Foto: Hauptsalon]', '[Foto: Sonnendeck bei Abend]']
     };
   }
 }

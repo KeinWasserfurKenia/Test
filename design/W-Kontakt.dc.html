@@ -18,10 +18,10 @@
   <section style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 96px; display: flex; flex-wrap: wrap; gap: 56px">
     <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
       <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(48px, 7vw, 96px); line-height: .92">Kontakt</h1>
-      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: {{t.para}}">Sie haben eine Quelle für ein <span style="color: {{t.acc}}; font-weight: 700">[offen]</span>-Feld, einen Fehler gefunden oder eine Yacht, die in den Index gehört? Schreiben Sie uns, am besten mit Link.</p>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: {{t.para}}">Sie möchten {{yname}} besichtigen, chartern oder mehr über den Kauf erfahren? Schreiben Sie uns, wir melden uns persönlich.</p>
       <div style="display: flex; flex-direction: column; border-top: 1px solid {{t.ink}}">
-        <sc-for list="{{contact}}" as="c" hint-placeholder-count="3">
-          <div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid {{t.line}}; font-size: 16px"><span style="flex: 0 0 110px; color: {{t.muted}}">{{c.k}}</span><span>{{c.v}}</span></div>
+        <sc-for list="{{contact}}" as="c" hint-placeholder-count="4">
+          <div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid {{t.line}}; font-size: 16px"><span style="flex: 0 0 140px; color: {{t.muted}}">{{c.k}}</span><span>{{c.v}}</span></div>
         </sc-for>
       </div>
     </div>
@@ -30,7 +30,7 @@
       <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
         <div role="status" style="padding: 32px; border: 1px solid {{t.ink}}; display: flex; flex-direction: column; gap: 12px">
           <span style="font-weight: 800; font-stretch: 70%; font-size: 34px">Danke, {{nameShown}}.</span>
-          <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">Ihre Nachricht ist angekommen. Hinweise mit Quelle prüfen wir innerhalb von [Frist] Werktagen.</p>
+          <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">Ihre Anfrage ist angekommen. Wir melden uns innerhalb von [Frist] Werktagen.</p>
           <button type="button" onClick="{{again}}" style="align-self: start; min-height: 44px; padding: 0 18px; background: transparent; border: 1px solid {{t.ink}}; color: {{t.ink}}; font: inherit; cursor: pointer">Weitere Nachricht</button>
         </div>
       </sc-if>
@@ -46,15 +46,16 @@
             <label style="{{lab}}">Name<input type="text" autocomplete="name" value="{{name}}" onInput="{{setName}}" style="{{inp}}"></label>
             <label style="{{lab}}">E-Mail<input type="email" required autocomplete="email" style="{{inp}}"></label>
           </div>
-          <label style="{{lab}}">Betrifft Yacht
-            <select style="{{inp}}"><option value="">Keine bestimmte / neue Yacht</option><sc-for list="{{yachts}}" as="y" hint-placeholder-count="8"><option value="{{y.id}}">{{y.name}}</option></sc-for></select>
-          </label>
-          <label style="{{lab}}">Nachricht<textarea required rows="6" placeholder="Was stimmt nicht, und wo steht es? Link zur Quelle hilft." style="{{area}}"></textarea></label>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+            <label style="{{lab}}">Telefon (optional)<input type="tel" autocomplete="tel" style="{{inp}}"></label>
+            <label style="{{lab}}">Gewünschter Zeitraum<input type="text" placeholder="z. B. Juli 2027" style="{{inp}}"></label>
+          </div>
+          <label style="{{lab}}">Nachricht<textarea required rows="6" placeholder="Wie viele Personen, welches Revier, was ist Ihnen wichtig?" style="{{area}}"></textarea></label>
           <label style="display: flex; gap: 12px; align-items: start; font-size: 15px; line-height: 1.5; color: {{t.para}}">
             <input type="checkbox" required style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: {{t.acc}}">
             <span>Ich habe die <a href="W-Datenschutz.dc.html" style="color: {{t.ink}}">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung gespeichert werden.</span>
           </label>
-          <button type="submit" style="align-self: start; min-height: 52px; padding: 0 28px; background: {{t.ink}}; color: {{t.onInk}}; border: 0; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Nachricht senden</button>
+          <button type="submit" style="align-self: start; min-height: 52px; padding: 0 28px; background: {{t.ink}}; color: {{t.onInk}}; border: 0; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Anfrage senden</button>
         </form>
       </sc-if>
     </div>
@@ -94,8 +95,11 @@ const PROFILE = {
 };
 const MAXLEN = 200;
 const OPEN = '[offen]';
+PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
+const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const PH = (v) => typeof v === 'string' && v.includes('[');
 
-const TOPICS = ['Quelle für [offen]', 'Fehler melden', 'Yacht vorschlagen', 'Presse & Sonstiges'];
+const TOPICS = ['Besichtigung', 'Charter', 'Kauf', 'Presse & Sonstiges'];
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { topic: 0, name: '', sent: false }; }
   renderVals() {
@@ -103,15 +107,14 @@ class Component extends DCLogic {
     const chip = (on) => 'min-height: 44px; padding: 0 16px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid ' + (on ? t.ink : t.line) + '; background: ' + (on ? t.ink : 'transparent') + '; color: ' + (on ? t.onInk : t.ink);
     const inp = 'min-height: 48px; padding: 0 12px; font: inherit; font-size: 16px; background: transparent; color: ' + t.ink + '; border: 1px solid ' + t.ink;
     return {
-      dark, t, sent: st.sent, open: !st.sent, name: st.name, nameShown: st.name.trim() || 'für Ihren Hinweis',
+      dark, t, sent: st.sent, open: !st.sent, name: st.name, nameShown: st.name.trim() || 'für Ihre Anfrage', yname: SPEER.name,
       lab: 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: ' + t.ink,
       inp, area: inp.replace('min-height: 48px; padding: 0 12px', 'padding: 12px') + '; resize: vertical',
       setName: (e) => this.setState({ name: e.target.value }),
       submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
       again: () => this.setState({ sent: false }),
       topics: TOPICS.map((label, i) => ({ label, on: st.topic === i ? 'true' : 'false', style: chip(st.topic === i), pick: () => this.setState({ topic: i }) })),
-      yachts: YACHTS,
-      contact: [{ k: 'E-Mail', v: '[redaktion@domain]' }, { k: 'Post', v: '[Anschrift]' }, { k: 'Presse', v: '[presse@domain]' }]
+            contact: [{ k: 'Ansprechpartner', v: '[Name]' }, { k: 'E-Mail', v: '[anfrage@domain]' }, { k: 'Telefon', v: '[Telefonnummer]' }, { k: 'Liegeplatz', v: '[Hafen]' }]
     };
   }
 }

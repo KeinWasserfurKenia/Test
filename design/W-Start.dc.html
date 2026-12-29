@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Start – Speer-Yachts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; min-height: 100vh">
+  <dc-import name="W-Header" active="start" dark="{{dark}}" hint-size="100%,90px"></dc-import>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 0; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: end; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: {{t.muted}}">Speer-Yachts · {{y.type}}</span>
+      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(64px, 11vw, 168px); line-height: .85; letter-spacing: -.01em">{{y.name}}</h1>
+    </div>
+    <p style="margin: 0 0 12px; max-width: 420px; font-size: 19px; line-height: 1.5; color: {{t.para}}">[Ein Satz über die Yacht: wofür sie gebaut ist und was sie von anderen unterscheidet.]</p>
+  </section>
+
+  <section aria-label="Die Yacht im Profil" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0">
+    <div style="position: relative; height: 300px; border-bottom: 3px solid {{t.acc}}">
+      <sc-for list="{{ghosts}}" as="g" hint-placeholder-count="4">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="{{g.style}}"><path d="{{g.d}}" fill="none" stroke="{{g.stroke}}" stroke-width="1.2" vector-effect="non-scaling-stroke"></path></svg>
+      </sc-for>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Profil {{y.name}}" style="{{own.style}}"><path d="{{own.d}}" fill="{{t.acc}}"></path></svg>
+    </div>
+    <div style="{{dim.wrap}}">
+      <span style="{{dim.lineL}}"></span>
+      <span style="font-size: 15px; font-weight: 700; color: {{t.acc}}; white-space: nowrap">{{y.len}}</span>
+      <span style="{{dim.lineR}}"></span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-top: 16px">
+      <label style="display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; color: {{t.para}}; cursor: pointer">
+        <input type="checkbox" checked="{{ctx}}" onChange="{{toggle}}" style="width: 20px; height: 20px; margin: 0; accent-color: {{t.acc}}">
+        Moderne Yachten zum Maßstab einblenden
+      </label>
+      <span style="font-size: 13px; color: {{t.muted}}">{{legend}}</span>
+    </div>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; margin-top: 40px"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid {{t.ink}}; padding-top: 24px">
+    <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px 24px 0">
+        <span style="font-size: 13px; color: {{t.muted}}">{{f.k}}</span>
+        <span style="{{f.style}}">{{f.v}}</span>
+      </div>
+    </sc-for>
+  </div>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+    <sc-for list="{{teasers}}" as="c" hint-placeholder-count="3">
+      <a href="{{c.href}}" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: {{t.surf}}; border-top: 3px solid {{c.bar}}; color: {{t.ink}}; text-decoration: none; min-height: 200px">
+        <span style="font-size: 13px; font-weight: 700; color: {{t.acc}}">{{c.n}}</span>
+        <span style="font-weight: 800; font-stretch: 70%; font-size: 34px; line-height: 1">{{c.h}}</span>
+        <span style="font-size: 16px; line-height: 1.55; color: {{t.para}}">{{c.p}}</span>
+        <span style="margin-top: auto; font-size: 15px; font-weight: 600">{{c.cta}} →</span>
+      </a>
+    </sc-for>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline">
+    <h2 style="margin: 0; flex: 1 1 320px; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Im Kontext</h2>
+    <p style="margin: 0; flex: 2 1 480px; font-size: 19px; line-height: 1.5; color: {{t.para}}">{{context}} <a href="W-Katalog.dc.html" style="color: {{t.ink}}; font-weight: 600">Alle im selben Maßstab ansehen</a></p>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 96px">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 40px; background: {{t.ink}}; color: {{t.onInk}}">
+      <div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+        <span style="font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">{{y.name}} an Bord erleben</span>
+        <span style="font-size: 17px; line-height: 1.5; opacity: .85">Besichtigung, Charter oder Kauf: Wir melden uns persönlich.</span>
+      </div>
+      <a href="W-Kontakt.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: {{t.acc}}; color: #FFFFFF; font-weight: 700; text-decoration: none">Anfrage senden</a>
+    </div>
+  </section>
+
+  <dc-import name="W-Footer" dark="{{dark}}" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2000}}'>
+const THEME = (dark) => dark
+  ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
+  : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
+const WERFTEN = [
+  { id:'feadship', name:'Feadship', land:'Niederlande' },
+  { id:'oceanco', name:'Oceanco', land:'Niederlande' },
+  { id:'royalhuisman', name:'Royal Huisman', land:'Niederlande' },
+  { id:'luerssen', name:'Lürssen', land:'Deutschland' },
+  { id:'benetti', name:'Benetti', land:'Italien' },
+  { id:'vard', name:'Vard', land:'Norwegen' },
+  { id:'sunreef', name:'Sunreef Yachts', land:'Polen' }
+];
+const YACHTS = [
+  { id:'bt', name:'Breakthrough', werft:'feadship', yard:'Feadship', len:'118,8 m', lenN:118.8, year:'2024', drive:'Wasserstoff-Brennstoffzelle + Batterie', grp:'H2', type:'Motoryacht', kind:'motor' },
+  { id:'ko', name:'Koru', werft:'oceanco', yard:'Oceanco', len:'127 m', lenN:127, year:'2022', drive:'Segel + Dieselmotoren', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'rv', name:'REV Ocean', werft:'vard', yard:'Vard', len:'195 m', lenN:195, year:'[offen]', drive:'Diesel-elektrisch + Batterie', grp:'DE', type:'Forschungs- & Expeditionsyacht', kind:'research' },
+  { id:'bl', name:'Blue', werft:'luerssen', yard:'Lürssen', len:'160 m', lenN:160, year:'2022', drive:'[offen]', grp:'?', type:'Motoryacht', kind:'motor' },
+  { id:'vi', name:'Viva', werft:'feadship', yard:'Feadship', len:'94 m', lenN:94, year:'2021', drive:'Diesel-elektrisch (Hybrid)', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'la', name:'Lana', werft:'benetti', yard:'Benetti', len:'107,6 m', lenN:107.6, year:'2020', drive:'Diesel-elektrisch', grp:'DE', type:'Motoryacht', kind:'motor' },
+  { id:'se', name:'Sea Eagle II', werft:'royalhuisman', yard:'Royal Huisman', len:'81 m', lenN:81, year:'2020', drive:'Segel + Dieselmotor', grp:'SL', type:'Segelyacht · Schoner', kind:'sail' },
+  { id:'su', name:'Sunreef 80 Eco', werft:'sunreef', yard:'Sunreef Yachts', len:'24 m', lenN:24, year:'[offen]', drive:'Solar-elektrisch', grp:'PV', type:'Katamaran', kind:'cat' }
+];
+const PROFILE = {
+  motor:    { r: .16, d: 'M0 100 L2 72 L100 72 L95 100Z M10 72 L16 48 L78 48 L86 72Z M22 48 L28 26 L62 26 L66 48Z M36 26 L40 8 L54 8 L56 26Z' },
+  research: { r: .17, d: 'M0 100 L2 70 L100 70 L96 100Z M8 70 L12 44 L60 44 L64 70Z M18 44 L22 24 L50 24 L52 44Z M70 70 L71 70 L86 6 L84 6Z' },
+  cat:      { r: .24, d: 'M0 100 L3 70 L100 70 L96 100Z M12 70 L20 36 L80 36 L90 70Z M30 36 L36 18 L70 18 L74 36Z' },
+  sail:     { r: .5,  d: 'M0 100 L2 90 L100 90 L94 100Z M30 90 L34 83 L62 83 L64 90Z M24 90 L24.8 0 L25.6 90Z M49 90 L49.8 3 L50.6 90Z M73 90 L73.8 9 L74.6 90Z' }
+};
+const MAXLEN = 200;
+const OPEN = '[offen]';
+PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
+const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const PH = (v) => typeof v === 'string' && v.includes('[');
+
+const SCALE = 130, STAGE_W = 1200, STAGE_H = 296;
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ctx: true }; }
+  renderVals() {
+    const dark = !!this.props.dark, t = THEME(dark), y = SPEER;
+    const box = (len, kind) => { const w = len / SCALE * 100; return 'position: absolute; bottom: 0; left: ' + (50 - w / 2) + '%; width: ' + w + '%; height: ' + Math.min(STAGE_H, Math.round(len / SCALE * STAGE_W * PROFILE[kind].r)) + 'px'; };
+    const ctxList = this.state.ctx ? YACHTS.filter((v) => v.lenN <= SCALE && v.kind !== 'sail').sort((a, b) => b.lenN - a.lenN) : [];
+    const ghosts = ctxList.map((v) => ({ d: PROFILE[v.kind].d, stroke: t.muted, style: box(v.lenN, v.kind) + '; opacity: .55' }));
+    const w = y.lenN / SCALE * 100;
+    const line = 'flex: 1; height: 0; border-top: 1px solid ' + t.acc;
+    const below = YACHTS.filter((v) => v.lenN < y.lenN).sort((a, b) => b.lenN - a.lenN)[0];
+    const above = YACHTS.filter((v) => v.lenN > y.lenN).sort((a, b) => a.lenN - b.lenN)[0];
+    const facts = [['Länge', y.len], ['Gäste / Crew', '[12] / [20]'], ['Reichweite', '[5.000 sm]'], ['Antrieb', y.drive]]
+      .map(([k, v]) => ({ k, v, style: 'font-size: 30px; font-weight: 800; font-stretch: 70%; color: ' + (PH(v) ? t.acc : t.ink) }));
+    return {
+      dark, t, y, ghosts,
+      legend: (ctxList.length ? 'Umrisse: ' + ctxList.map((v) => v.name + ' ' + v.len).join(', ') + ' · ' : '') + 'Volle Breite = 130 m · schematisch', ctx: this.state.ctx, facts,
+      toggle: () => this.setState({ ctx: !this.state.ctx }),
+      own: { d: PROFILE.speer.d, style: box(y.lenN, 'speer') + '; z-index: 2' },
+      dim: { wrap: 'display: flex; align-items: center; gap: 12px; margin: 10px 0 0 ' + (50 - w / 2) + '%; width: ' + w + '%; border-left: 1px solid ' + t.acc + '; border-right: 1px solid ' + t.acc + '; height: 20px',
+        lineL: line, lineR: line },
+      teasers: [
+        { n: '01', h: 'Decks & Räume', p: '[Vier Decks, Platz für 12 Gäste. Kurz beschreiben, was an Bord besonders ist.]', cta: 'Zum Datenblatt', href: 'W-Yacht.dc.html', bar: t.acc },
+        { n: '02', h: 'Energie', p: '[Antrieb und Energiesystem in zwei Sätzen: was die Yacht sparsamer oder leiser macht.]', cta: 'Technik ansehen', href: 'W-Yacht.dc.html', bar: t.ink },
+        { n: '03', h: 'Bau', p: '[Werft, Design und der Stand des Baus, vom Konzept bis zur Ablieferung.]', cta: 'Zum Bau', href: 'W-Werft.dc.html', bar: t.ink }
+      ],
+      context: 'Mit ' + y.len + ' liegt ' + y.name + ' zwischen ' + (below ? below.name + ' (' + below.len + ')' : '–') + ' und ' + (above ? above.name + ' (' + above.len + ')' : '–') + ', gemessen an den modernsten Yachten der Welt.'
+    };
+  }
+}
+</script>
+</body>
+</html>

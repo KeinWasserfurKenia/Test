@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Kopfzeile</title>
+<title>Kopfzeile – Speer-Yachts</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -14,20 +14,20 @@
 </helmet>
 <header style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; border-bottom: 1px solid {{t.line}}">
   <div style="max-width: 1280px; margin: 0 auto; padding: 16px 40px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
-    <a href="S1-Massstab-Logo.dc.html" style="display: flex; align-items: center; gap: 12px; color: {{t.ink}}; text-decoration: none; font-weight: 800; font-stretch: 62%; font-size: 24px; letter-spacing: .02em">
+    <a href="W-Start.dc.html" style="display: flex; align-items: center; gap: 12px; color: {{t.ink}}; text-decoration: none; font-weight: 800; font-stretch: 62%; font-size: 24px; letter-spacing: .02em">
       <img src="/_blob/55d4ad09fc8b00d08dbbaa82bdea6024" alt="" style="width: 56px; height: auto">
       <span>SPEER<span style="color: {{t.acc}}">—</span>YACHTS</span>
     </a>
     <nav aria-label="Hauptnavigation" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
-      <sc-for list="{{links}}" as="l" hint-placeholder-count="5">
+      <sc-for list="{{links}}" as="l" hint-placeholder-count="4">
         <a href="{{l.href}}" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
       </sc-for>
     </nav>
-    <a href="W-Kontakt.dc.html" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border: 1px solid {{t.ink}}; color: {{t.ink}}; text-decoration: none; font-size: 14px; font-weight: 600">Quelle einreichen</a>
+    <a href="W-Kontakt.dc.html" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: {{t.ink}}; color: {{t.onInk}}; text-decoration: none; font-size: 14px; font-weight: 600">Besichtigung anfragen</a>
   </div>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["katalog","werften","vergleich","methode","kontakt","none"],"default":"katalog"},"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["start","yacht","bau","kontext","kontakt","none"],"default":"start"},"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":100}}'>
 const THEME = (dark) => dark
   ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
   : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
@@ -58,18 +58,20 @@ const PROFILE = {
 };
 const MAXLEN = 200;
 const OPEN = '[offen]';
+PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
+const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const PH = (v) => typeof v === 'string' && v.includes('[');
 
 const LINKS = [
-  { id:'katalog', label:'Katalog', href:'W-Katalog.dc.html' },
-  { id:'werften', label:'Werften', href:'W-Werft.dc.html' },
-  { id:'vergleich', label:'Vergleich', href:'W-Vergleich.dc.html' },
-  { id:'methode', label:'Methode', href:'W-Methode.dc.html' },
+  { id:'yacht', label:'Die Yacht', href:'W-Yacht.dc.html' },
+  { id:'bau', label:'Bau', href:'W-Werft.dc.html' },
+  { id:'kontext', label:'Im Kontext', href:'W-Katalog.dc.html' },
   { id:'kontakt', label:'Kontakt', href:'W-Kontakt.dc.html' }
 ];
 class Component extends DCLogic {
   renderVals() {
     const t = THEME(!!this.props.dark);
-    const act = this.props.active ?? 'katalog';
+    const act = this.props.active ?? 'start';
     return { t, links: LINKS.map((l) => ({ ...l, current: l.id === act ? 'page' : 'false',
       style: 'min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; color: ' + t.ink + '; border-bottom: 2px solid ' + (l.id === act ? t.acc : 'transparent') })) };
   }

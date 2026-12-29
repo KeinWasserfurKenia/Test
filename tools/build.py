@@ -6,17 +6,16 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'design', ROOT / 'docs'
 
 PAGES = {  # Ausgabedatei: (Titel, Komponente hell, Komponente dunkel oder None = Prop "dark")
-    'index.html':       ('Speer-Yachts · Die modernsten Yachten im selben Maßstab', 'S1-Massstab-Logo', 'S1-Massstab-Logo-Dark'),
-    'katalog.html':     ('Katalog · Speer-Yachts', 'W-Katalog', None),
-    'yacht.html':       ('Breakthrough · Speer-Yachts', 'W-Yacht', None),
-    'werft.html':       ('Feadship · Speer-Yachts', 'W-Werft', None),
-    'vergleich.html':   ('Vergleich · Speer-Yachts', 'W-Vergleich', None),
+    'index.html':       ('Speer-Yachts · [Yachtname]', 'W-Start', None),
+    'yacht.html':       ('Die Yacht · Speer-Yachts', 'W-Yacht', None),
+    'bau.html':         ('Bau · Speer-Yachts', 'W-Werft', None),
+    'kontext.html':     ('Im Kontext · Speer-Yachts', 'W-Katalog', None),
     'methode.html':     ('Methode · Speer-Yachts', 'W-Methode', None),
     'kontakt.html':     ('Kontakt · Speer-Yachts', 'W-Kontakt', None),
     'impressum.html':   ('Impressum · Speer-Yachts', 'W-Impressum', None),
     'datenschutz.html': ('Datenschutz · Speer-Yachts', 'W-Datenschutz', None),
 }
-LINKS = {'S1-Massstab-Logo': 'index.html', 'S1-Massstab-Logo-Dark': 'index.html'}
+LINKS = {}
 for out, (_, comp, _d) in PAGES.items():
     LINKS[comp] = out
 BLOBS = {
@@ -37,6 +36,7 @@ def load(name):
     for k, v in BLOBS.items():
         tpl = tpl.replace(k, v)
     script = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
+    script = re.sub(r'([\w-]+)\.dc\.html', lambda m: LINKS.get(m.group(1), m.group(0)), script)
     deps = re.findall(r'<dc-import\s+name="([^"]+)"', tpl)
     return tpl.strip(), script, styles, deps
 
@@ -69,7 +69,7 @@ def build():
             scripts.append(f'DC.define({n!r}, function () {{\n{script}\nreturn Component;\n}});')
             pre = 'body.dark ' if n == dark else ('body:not(.dark) ' if dark and n == light else '')
             css.update(re.sub(r'(^|\})\s*(a(?::hover)?)\{', lambda m: m.group(1) + pre + m.group(2) + '{', s.strip(), flags=re.M) for s in styles)
-        fixed = ' fixed' if out == 'index.html' else ''
+        fixed = ''
         boot = f'''
 const LIGHT = {json.dumps(light)}, DARK = {json.dumps(dark)};
 function apply(isDark) {{
