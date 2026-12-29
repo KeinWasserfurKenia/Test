@@ -27,73 +27,96 @@ body{margin:0}</style>
 <div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; min-height: 100vh">
   <dc-import name="W-Header" active="yacht" dark="{{dark}}" hint-size="100%,90px"></dc-import>
 
-  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; justify-content: space-between">
+  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: end; justify-content: space-between">
     <div style="display: flex; flex-direction: column; gap: 10px">
-      <span style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: {{t.muted}}">Die Yacht</span>
-      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(56px, 9vw, 132px); line-height: .88">{{y.name}}</h1>
+      <span style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: {{t.muted}}">Die Yacht · Generalplan & Daten</span>
+      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(64px, 9vw, 128px); line-height: .85">{{y.name}}</h1>
     </div>
-    <div style="display: flex; gap: 32px; flex-wrap: wrap; padding-bottom: 10px">
-      <template data-for="{{top}}" data-as="f">
-        <div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: {{t.muted}}">{{f.k}}</span><span style="{{f.style}}">{{f.v}}</span></div>
-      </template>
-    </div>
-  </section>
-
-  <section aria-label="Decks" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0">
-    <div style="position: relative; height: 260px; border-bottom: 3px solid {{t.acc}}">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Profil {{y.name}}, markiert: {{deck.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%">
-        <defs><clipPath id="hull"><path d="{{d}}"></path></clipPath></defs>
-        <path d="{{d}}" fill="{{t.acc}}"></path>
-        <rect x="0" y="{{deck.y0}}" width="100" height="{{bandH}}" fill="{{t.ink}}" fill-opacity="0.35" clip-path="url(#hull)"></rect>
-      </svg>
-    </div>
-    <div role="group" aria-label="Deck wählen" style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px">
-      <template data-for="{{decks}}" data-as="k"><button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.style}}">{{k.name}}</button></template>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 24px 0 0">
-      <h2 style="margin: 0; flex: 1 1 260px; font-weight: 800; font-stretch: 70%; font-size: 36px; line-height: 1">{{deck.name}}</h2>
-      <div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 8px">
-        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{t.para}}">{{deck.text}}</p>
-        <span style="font-size: 14px; color: {{t.muted}}">{{deck.area}}</span>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span id="var-label" style="font-size: 14px; color: {{t.muted}}">Variante ansehen</span>
+      <div role="group" aria-labelledby="var-label" style="display: flex; gap: 8px">
+        <template data-for="{{vbtn}}" data-as="b"><button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.style}}">{{b.label}}</button></template>
       </div>
     </div>
   </section>
 
-  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0; display: flex; flex-wrap: wrap; gap: 48px">
-    <div style="flex: 1 1 520px; display: flex; flex-direction: column">
-      <h2 style="margin: 0 0 16px; font-weight: 800; font-stretch: 70%; font-size: 40px">Datenblatt</h2>
-      <template data-for="{{sheet}}" data-as="r">
-        <div style="display: flex; gap: 24px; padding: 12px 0; border-top: 1px solid {{t.line}}; font-size: 16px">
-          <span style="flex: 0 0 200px; color: {{t.muted}}">{{r.k}}</span>
-          <span style="{{r.style}}">{{r.v}}</span>
-        </div>
-      </template>
-      <p style="margin: 16px 0 0; font-size: 14px; color: {{t.muted}}">Werte in <span style="color: {{t.acc}}; font-weight: 700">[Klammern]</span> sind Platzhalter.</p>
+  <section style="max-width: 1280px; margin: 0 auto; padding: 24px 40px 0">
+    <p style="margin: 0; max-width: 820px; font-size: 19px; line-height: 1.5; color: {{t.para}}">{{v.hull}} {{v.tag}}</p>
+  </section>
+
+  <section aria-label="Seitenansicht" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <img src="{{side}}" alt="Seitenansicht aus dem Generalplan mit Decks, Wasserlinie und 36,4 m Länge" style="display: block; width: 100%; height: auto; background: #FBFAF7; border: 1px solid {{t.line}}">
+      <figcaption style="font-size: 14px; color: {{t.muted}}">Seitenansicht Variante {{v.id}}: {{v.side}}.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-label="Decks" style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 0">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; justify-content: space-between; margin-bottom: 20px">
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Deck für Deck</h2>
+      <div role="group" aria-label="Deck wählen" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <template data-for="{{decks}}" data-as="k"><button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.style}}">{{k.name}}</button></template>
+      </div>
     </div>
-    <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px">
-      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px">Energie</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">[Wie die Yacht angetrieben wird und woher der Strom an Bord kommt, in drei bis vier Sätzen.]</p>
-      <template data-for="{{energy}}" data-as="e">
-        <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid {{t.line}}; background: {{t.surf}}">
-          <span style="font-size: 13px; color: {{t.muted}}">{{e.k}}</span>
-          <span style="font-size: 17px; font-weight: 600; color: {{t.acc}}">{{e.v}}</span>
-        </div>
-      </template>
+    <img src="{{deck.plan}}" alt="Grundriss {{deck.name}}, Variante {{v.id}}, Heck links, Bug rechts" style="display: block; width: 100%; height: auto; background: #FBFAF7; border: 1px solid {{t.line}}">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; padding-top: 28px">
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-weight: 800; font-stretch: 70%; font-size: 32px; line-height: 1">{{deck.name}} <span style="font-size: 18px; font-weight: 600; font-stretch: 100%; color: {{t.muted}}">{{deck.height}}</span></span>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">{{deck.text}}</p>
+        <ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid {{t.line}}">
+          <template data-for="{{deck.rooms}}" data-as="r"><li style="padding: 10px 0; border-bottom: 1px solid {{t.line}}; font-size: 16px">{{r}}</li></template>
+        </ul>
+      </div>
+      <figure style="flex: 1.2 1 420px; margin: 0; display: flex; flex-direction: column; gap: 10px">
+        <img src="{{deck.img}}" alt="{{deck.alt}}" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: {{t.surf}}">
+        <figcaption style="font-size: 14px; color: {{t.muted}}">{{deck.cap}}</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section aria-label="Bilder" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0">
-    <h2 style="margin: 0 0 16px; font-weight: 800; font-stretch: 70%; font-size: 40px">Bilder</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-      <template data-for="{{photos}}" data-as="p">
-        <div style="aspect-ratio: 4 / 3; display: flex; align-items: end; padding: 16px; background: {{t.surf}}; border: 1px dashed {{t.ghost}}; font-size: 14px; color: {{t.muted}}">{{p}}</div>
-      </template>
+  <section aria-label="Pool" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: start">
+    <img src="{{poolImg}}" alt="Pool auf dem Achterdeck, Variante {{v.id}}" style="flex: 1.4 1 480px; min-width: 0; display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: {{t.surf}}">
+    <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Der Pool</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.para}}">{{v.pool}} Acht Unterwasserleuchten, offen ohne Trennwand.</p>
+      <dl style="margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; border-top: 1px solid {{t.ink}}">
+        <template data-for="{{poolSpec}}" data-as="p"><div style="padding: 12px 0; border-bottom: 1px solid {{t.line}}"><dt style="font-size: 13px; color: {{t.muted}}">{{p.k}}</dt><dd style="margin: 2px 0 0; font-size: 20px; font-weight: 700">{{p.v}}</dd></div></template>
+      </dl>
     </div>
   </section>
 
-  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 96px; display: flex; flex-wrap: wrap; gap: 12px">
-    <a href="kontakt.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: {{t.acc}}; color: #FFFFFF; font-weight: 700; text-decoration: none">Besichtigung anfragen</a>
-    <a href="bau.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border: 1px solid {{t.ink}}; color: {{t.ink}}; font-weight: 600; text-decoration: none">Wie sie gebaut wird</a>
+  <section aria-label="Technische Daten" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 20px">
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Technische Daten</h2>
+      <span style="font-size: 14px; color: {{t.muted}}">Gewählte Variante hervorgehoben</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; margin-bottom: 32px; border-top: 1px solid {{t.ink}}">
+      <template data-for="{{common}}" data-as="c"><div style="padding: 12px 0; border-bottom: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: {{t.muted}}">{{c.k}}</span><span style="font-size: 17px; font-weight: 600">{{c.v}}</span></div></template>
+    </div>
+    <div style="overflow-x: auto">
+      <table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px">
+        <thead><tr>
+          <th scope="col" style="text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid {{t.ink}}; font-size: 13px; font-weight: 600; color: {{t.muted}}">Kennwert</th>
+          <th scope="col" style="{{thA}}">A · Halbgleiter</th>
+          <th scope="col" style="{{thB}}">B · Verdränger</th>
+        </tr></thead>
+        <tbody>
+          <template data-for="{{tech}}" data-as="r"><tr>
+            <th scope="row" style="text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid {{t.line}}; font-weight: 500; color: {{t.para}}">{{r.k}}</th>
+            <td style="{{r.sA}}">{{r.a}}</td><td style="{{r.sB}}">{{r.b}}</td>
+          </tr></template>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: {{t.muted}}">{{foot}}</p>
+  </section>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 96px">
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 28px; border-left: 3px solid {{t.acc}}; background: {{t.surf}}">
+      <span style="font-weight: 700; font-size: 17px">Stand der Unterlagen</span>
+      <span style="font-size: 16px; line-height: 1.55; color: {{t.para}}">{{note}} Die Renderings zeigen noch den schmaleren Rumpf von 6,3 m; neu gerendert wird nach der Verbreiterung auf 7,5 m. Der Generalplan wird ebenfalls angepasst.</span>
+      <a href="bau.html" style="font-size: 15px; font-weight: 600; color: {{t.ink}}">Wie es weitergeht →</a>
+    </div>
   </section>
 
   <dc-import name="W-Footer" dark="{{dark}}" hint-size="100%,300px"></dc-import>
@@ -111,7 +134,7 @@ body{margin:0}</style>
         <a href="{{l.href}}" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
       </template>
     </nav>
-    <a href="kontakt.html" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: {{t.ink}}; color: {{t.onInk}}; text-decoration: none; font-size: 14px; font-weight: 600">Besichtigung anfragen</a>
+    <a href="kontakt.html" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: {{t.ink}}; color: {{t.onInk}}; text-decoration: none; font-size: 14px; font-weight: 600">Kontakt aufnehmen</a>
   </div>
 </header>
 </template>
@@ -120,8 +143,8 @@ body{margin:0}</style>
   <div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 12px">
       <img src="assets/speer-logo-metall-600.png" alt="Speer-Yachts" style="width: 72px; height: auto">
-      <span style="font-size: 14px; line-height: 1.5; color: {{t.para}}">{{name}} · eine Yacht von Speer-Yachts.</span>
-      <span style="font-size: 13px; color: {{t.muted}}">Liegeplatz: [Hafen]</span>
+      <span style="font-size: 14px; line-height: 1.5; color: {{t.para}}">{{name}} · ein Entwurf von Speer-Yachts.</span>
+      <span style="font-size: 13px; color: {{t.muted}}">Entworfen in Tinkercad, gerendert mit Blender Cycles</span>
     </div>
     <template data-for="{{cols}}" data-as="c">
       <nav aria-label="{{c.h}}" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
@@ -132,7 +155,7 @@ body{margin:0}</style>
   </div>
   <div style="max-width: 1280px; margin: 0 auto; padding: 16px 40px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: {{t.muted}}; border-top: 1px solid {{t.line}}">
     <span>© 2026 Speer-Yachts</span>
-    <span>Profile schematisch, Längen maßstäblich · Angaben in [Klammern] sind Platzhalter</span>
+    <span>Werte aus einem vereinfachten Rechenmodell · Index-Profile schematisch</span>
   </div>
 </footer>
 </template>
@@ -171,32 +194,77 @@ const PROFILE = {
 const MAXLEN = 200;
 const OPEN = '[offen]';
 PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
-const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const IMG = {"hero": "assets/tinker/tinker-hero.jpg", "aerial": "assets/tinker/tinker-aerial.jpg", "bridge": "assets/tinker/tinker-bridge.jpg", "pool": "assets/tinker/tinker-pool.jpg", "pool-B": "assets/tinker/tinker-pool-B.jpg", "salon": "assets/tinker/tinker-salon.jpg", "skylounge": "assets/tinker/tinker-skylounge.jpg", "stern": "assets/tinker/tinker-stern.jpg", "night": "assets/tinker/tinker-night.jpg", "master": "assets/tinker/tinker-master.jpg", "hull-A": "assets/tinker/tinker-hull-A.jpg", "hull-B": "assets/tinker/tinker-hull-B.jpg", "plan-A-side": "assets/tinker/tinker-plan-A-side.jpg", "plan-B-side": "assets/tinker/tinker-plan-B-side.jpg", "plan-A-ober": "assets/tinker/tinker-plan-A-ober.png", "plan-B-ober": "assets/tinker/tinker-plan-B-ober.png", "plan-A-haupt": "assets/tinker/tinker-plan-A-haupt.png", "plan-B-haupt": "assets/tinker/tinker-plan-B-haupt.png", "plan-A-unter": "assets/tinker/tinker-plan-A-unter.png", "plan-B-unter": "assets/tinker/tinker-plan-B-unter.png", "profil-A": "assets/tinker/tinker-profil-A.png", "profil-B": "assets/tinker/tinker-profil-B.png"};
+const SPEER = {
+  name: 'Tinker', type: 'Motoryacht', stand: 'Entwurf', len: '36,4 m', lenN: 36.4, beam: '7,5 m', decks: '3', guests: '8 + 4',
+  yard: '[offen]', year: '[offen]', kind: 'speer', profileRatio: 2312 / 724,
+  line: 'Ein 36-Meter-Entwurf mit drei Decks, offener Vordeck-Lounge und einem Pool auf dem Achterdeck.'
+};
+const VARIANTS = {
+  A: { id: 'A', name: 'Halbgleiter', short: 'A · Halbgleiter',
+       text: 'Aluminium, flacher Boden, scharfe Kimmkante und drei Propeller: gebaut, um sich aus dem Wasser zu heben.',
+       pool: 'Vier Meter breit, mit Teakdecks zu beiden Seiten. Die geringere Breite hält das schwappende Wasser im Zaum.',
+       hull: 'Variante A ist ein Halbgleiter aus Aluminium: flacher Boden, scharfe Kimmkante, drei Propeller.',
+       poolSpec: [['Maße', '4,0 × 6,3 m'], ['Wassertiefe', 'ca. 1,2 m'], ['Füllung', 'ca. 30 t'], ['Einstieg', '2 Treppen']],
+       tag: 'Gebaut, um sich aus dem Wasser zu heben: bis 30,7 Knoten, auch mit vollem Pool noch 28.', speed: '30,7 kn', range: '430 sm', side: 'Drei Propeller und Ruder unter dem Heck', deckPool: 'Pool 4 m breit, mit Seitendecks' },
+  B: { id: 'B', name: 'Verdränger', short: 'B · Verdränger',
+       text: 'Stahlrumpf mit tieferem V, zwei großen Propellern und einem Kiel mit 30 t Ballast: ruhig, sparsam, weit.',
+       pool: 'Sechs Meter breit, fast von Bordwand zu Bordwand. Möglich machen das der breite Rumpf und 30 t Ballast im Kiel.',
+       hull: 'Variante B ist ein Verdränger mit Stahlrumpf: tieferes V, zwei große Propeller und ein Kiel mit 30 t Ballast.',
+       poolSpec: [['Maße', '6,0 × 6,3 m'], ['Wassertiefe', 'ca. 1,2 m'], ['Füllung', 'ca. 45 t'], ['Einstieg', '2 Treppen']],
+       tag: 'Ruhig, sparsam und weit: bis 16,1 Knoten und rund 1.140 Seemeilen bei Marschfahrt.', speed: '16,1 kn', range: '1.140 sm', side: 'Ballastkiel mittschiffs, zwei Propeller achtern', deckPool: 'Pool 6 m breit' }
+};
+const TECH = [
+  ['Bauweise', 'Aluminium, Rumpf und Aufbau', 'Stahlrumpf, Aluminium-Aufbau'],
+  ['Rumpfform', 'Knickspant, 11–14° Aufkimmung', 'Knickspant, 16–22° Aufkimmung'],
+  ['Antrieb', '3 × 1.939 kW', '2 × 560 kW'],
+  ['Höchstgeschwindigkeit, Pool leer / voll', '30,7 / 28,0 kn', '16,1 / 15,1 kn'],
+  ['Reichweite Marschfahrt / 10 kn', 'ca. 430 / 2.280 sm', 'ca. 1.140 / 2.100 sm'],
+  ['Pool', '4,0 × 6,3 × 1,2 m, offen (30 t)', '6,0 × 6,3 × 1,2 m, offen (45 t)'],
+  ['Fester Kielballast', 'keiner', '30 t'],
+  ['Tiefgang max.', '1,71 m Rumpf, + ca. 0,35 m Propeller', '2,38 m mit Kiel'],
+  ['Kleinstes GM', '1,67 m', '0,67 m'],
+  ['Eigenrollzeit, Pool leer', '3,8 s', '4,5 s'],
+  ['Stabilisierung', '2 Gyros, Seakeeper 40', '2 Gyros, Seakeeper 40'],
+  ['IMO IS-Code 2008', 'alle Kriterien bis auf einen Fall*', 'alle Kriterien erfüllt']
+];
+const COMMON_SPECS = [['Länge über alles', '36,4 m'], ['Breite Rumpf', '7,5 m'], ['Breite Aufbau', '6,3 m'], ['Decks', 'Oberdeck 4,5 m, Hauptdeck 2,25 m über Wasser, Unterdeck ca. 1 m darunter'], ['Gäste / Crew', '8 + 4'], ['Treibstoff', '20.000 l']];
+const FOOT_A = '* A verfehlt bei Ankunft mit 10 % Treibstoff und vollem Pool knapp den Winkel des größten Hebelarms (24° statt 25°). 10 t Wasserballast oder ein leichterer Aufbau beheben das.';
+const MODEL_NOTE = 'Alle Werte stammen aus einem vereinfachten Rechenmodell. Sie zeigen Richtung und Größenordnung und ersetzen keine Prüfung durch einen Schiffbauer.';
 const PH = (v) => typeof v === 'string' && v.includes('[');
 
 const DECKS = [
-  { id:'sonne', name:'Sonnendeck', y0:20, y1:34, text:'[Pool, Bar, Liegeflächen. Was man hier oben erlebt.]', area:'Fläche: [m²]' },
-  { id:'ober', name:'Oberdeck', y0:34, y1:52, text:'[Brücke, Salon mit Rundumblick, Eignerbereich.]', area:'Fläche: [m²]' },
-  { id:'haupt', name:'Hauptdeck', y0:52, y1:74, text:'[Hauptsalon, Speisebereich, Gästekabinen, Badeplattform am Heck.]', area:'Fläche: [m²]' },
-  { id:'unter', name:'Unterdeck', y0:74, y1:100, text:'[Crewbereich, Technik, Tender-Garage.]', area:'Fläche: [m²]' }
+  { id: 'ober', name: 'Oberdeck', height: '4,5 m über Wasser', img: 'skylounge', alt: 'Skylounge mit Ecksofa und Bar', cap: 'Skylounge mit Bar und Kino, Blick nach achtern.',
+    text: 'Ganz oben: die Skylounge mit Bar und Kino. Vorne öffnet sich eine Lounge ohne Wände zum Wind, achtern spendet ein Dachüberstand Schatten.',
+    rooms: ['Vordeck-Lounge, offen ohne Wände', 'Skylounge mit Bar', 'Kino', 'Dachüberstand achtern', 'Wendeltreppe zu allen Decks'] },
+  { id: 'haupt', name: 'Hauptdeck', height: '2,25 m über Wasser', img: 'salon', alt: 'Salon mit Sofas, Essbereich und Wendeltreppe', cap: 'Salon und Essbereich: helle Eiche, Nussbaum, Stoffe in Sand und Marine.',
+    text: 'Von vorn nach achtern: Brücke und Pantry, Essbereich und Salon hinter Glasschiebetüren, dann Achterdeck, Pool, Sonnenliegen und die Treppe hinunter zur Badeplattform.',
+    rooms: ['Brücke mit Sonnenpolster am Bug', 'Pantry', 'Essbereich und Salon', 'Achterdeck mit Tisch', 'Pool, Sonnenliegen, Badeplattform'] },
+  { id: 'unter', name: 'Unterdeck', height: 'ca. 1 m unter Wasser', img: 'master', alt: 'Eignerkabine mit Doppelbett und Rumpffenster', cap: 'Eignerkabine mittschiffs, mit Rumpffenster knapp über der Wasserlinie.',
+    text: 'Vorne die Crew mit Kabinen, Messe und Kombüse. Mittschiffs die Gäste: VIP-Kabine und zwei Gästekabinen mit Bad, die Eignerkabine mit Bad und Ankleide. Achtern Maschinenraum und Tendergarage.',
+    rooms: ['Crewkabinen, Messe, Kombüse', 'VIP-Kabine mit Bad', 'Zwei Gästekabinen mit Bad', 'Eignerkabine mit Bad und Ankleide', 'Maschinenraum und Tendergarage'] }
 ];
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { deck: 'haupt' }; }
   renderVals() {
     const dark = !!this.props.dark, t = THEME(dark), y = SPEER;
-    const deck = DECKS.find((k) => k.id === this.state.deck);
-    const chip = (on) => 'min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; cursor: pointer; border: 1px solid ' + (on ? t.ink : t.line) + '; background: ' + (on ? t.ink : 'transparent') + '; color: ' + (on ? t.onInk : t.ink);
-    const val = (v, big) => 'font-weight: ' + (big ? 800 : (PH(v) ? 700 : 500)) + '; color: ' + (PH(v) ? t.acc : t.ink) + (big ? '; font-size: 32px; font-stretch: 70%' : '; flex: 1');
+    const vid = this.state.v || this.props.variante || 'A', v = VARIANTS[vid];
+    const d = DECKS.find((k) => k.id === this.state.deck);
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid ' + (on ? t.ink : t.line) + '; background: ' + (on ? t.ink : 'transparent') + '; color: ' + (on ? t.onInk : t.ink);
+    const cell = (on) => 'padding: 12px 12px 12px 12px; border-bottom: 1px solid ' + t.line + '; ' + (on ? 'font-weight: 700; color: ' + t.ink + '; background: ' + t.surf : 'color: ' + t.muted);
+    const head = (on) => 'text-align: left; padding: 12px; border-bottom: 1px solid ' + t.ink + '; font-size: 15px; font-weight: 800; ' + (on ? 'color: ' + t.acc + '; background: ' + t.surf : 'color: ' + t.muted);
     return {
-      dark, t, y, deck, d: PROFILE.speer.d,
-      bandH: deck.y1 - deck.y0,
-      decks: DECKS.map((k) => ({ name: k.name, on: k.id === deck.id ? 'true' : 'false', style: chip(k.id === deck.id), pick: () => this.setState({ deck: k.id }) })),
-      top: [['Länge', y.len], ['Stapellauf', y.year], ['Werft', y.yard]].map(([k, v]) => ({ k, v, style: val(v, true) })),
-      sheet: [['Typ', y.type], ['Werft', y.yard], ['Design', '[Designbüro]'], ['Länge', y.len], ['Breite', '[m]'], ['Tiefgang', '[m]'], ['Bruttoraumzahl', '[GT]'],
-        ['Stapellauf', y.year], ['Antrieb', y.drive], ['Höchst- / Reisegeschwindigkeit', '[kn] / [kn]'], ['Reichweite', '[sm]'], ['Gäste / Crew', '[12] / [20]']]
-        .map(([k, v]) => ({ k, v, style: val(v, false) })),
-      energy: [{ k: 'Antrieb', v: y.drive }, { k: 'Energiespeicher', v: '[Batterie, kWh]' }, { k: 'Leise vor Anker', v: '[Stunden ohne Generator]' }],
-      photos: ['[Foto: Außenansicht von Steuerbord]', '[Foto: Hauptsalon]', '[Foto: Sonnendeck bei Abend]']
+      dark, t, y, v, note: MODEL_NOTE,
+      vbtn: ['A', 'B'].map((k) => ({ label: VARIANTS[k].short, on: k === vid ? 'true' : 'false', style: chip(k === vid), pick: () => this.setState({ v: k }) })),
+      side: IMG['plan-' + vid + '-side'],
+      decks: DECKS.map((k) => ({ name: k.name, on: k.id === d.id ? 'true' : 'false', style: chip(k.id === d.id), pick: () => this.setState({ deck: k.id }) })),
+      deck: { ...d, plan: IMG['plan-' + vid + '-' + d.id], img: IMG[d.img] },
+      poolImg: IMG[vid === 'A' ? 'pool' : 'pool-B'],
+      common: COMMON_SPECS.map(([k, v]) => ({ k, v })),
+      poolSpec: v.poolSpec.map(([k, x]) => ({ k, v: x })),
+      thA: head(vid === 'A'), thB: head(vid === 'B'),
+      tech: TECH.map(([k, a, b]) => ({ k, a, b, sA: cell(vid === 'A'), sB: cell(vid === 'B') })),
+      foot: FOOT_A
     };
   }
 }
@@ -236,12 +304,48 @@ const PROFILE = {
 const MAXLEN = 200;
 const OPEN = '[offen]';
 PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
-const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const IMG = {"hero": "assets/tinker/tinker-hero.jpg", "aerial": "assets/tinker/tinker-aerial.jpg", "bridge": "assets/tinker/tinker-bridge.jpg", "pool": "assets/tinker/tinker-pool.jpg", "pool-B": "assets/tinker/tinker-pool-B.jpg", "salon": "assets/tinker/tinker-salon.jpg", "skylounge": "assets/tinker/tinker-skylounge.jpg", "stern": "assets/tinker/tinker-stern.jpg", "night": "assets/tinker/tinker-night.jpg", "master": "assets/tinker/tinker-master.jpg", "hull-A": "assets/tinker/tinker-hull-A.jpg", "hull-B": "assets/tinker/tinker-hull-B.jpg", "plan-A-side": "assets/tinker/tinker-plan-A-side.jpg", "plan-B-side": "assets/tinker/tinker-plan-B-side.jpg", "plan-A-ober": "assets/tinker/tinker-plan-A-ober.png", "plan-B-ober": "assets/tinker/tinker-plan-B-ober.png", "plan-A-haupt": "assets/tinker/tinker-plan-A-haupt.png", "plan-B-haupt": "assets/tinker/tinker-plan-B-haupt.png", "plan-A-unter": "assets/tinker/tinker-plan-A-unter.png", "plan-B-unter": "assets/tinker/tinker-plan-B-unter.png", "profil-A": "assets/tinker/tinker-profil-A.png", "profil-B": "assets/tinker/tinker-profil-B.png"};
+const SPEER = {
+  name: 'Tinker', type: 'Motoryacht', stand: 'Entwurf', len: '36,4 m', lenN: 36.4, beam: '7,5 m', decks: '3', guests: '8 + 4',
+  yard: '[offen]', year: '[offen]', kind: 'speer', profileRatio: 2312 / 724,
+  line: 'Ein 36-Meter-Entwurf mit drei Decks, offener Vordeck-Lounge und einem Pool auf dem Achterdeck.'
+};
+const VARIANTS = {
+  A: { id: 'A', name: 'Halbgleiter', short: 'A · Halbgleiter',
+       text: 'Aluminium, flacher Boden, scharfe Kimmkante und drei Propeller: gebaut, um sich aus dem Wasser zu heben.',
+       pool: 'Vier Meter breit, mit Teakdecks zu beiden Seiten. Die geringere Breite hält das schwappende Wasser im Zaum.',
+       hull: 'Variante A ist ein Halbgleiter aus Aluminium: flacher Boden, scharfe Kimmkante, drei Propeller.',
+       poolSpec: [['Maße', '4,0 × 6,3 m'], ['Wassertiefe', 'ca. 1,2 m'], ['Füllung', 'ca. 30 t'], ['Einstieg', '2 Treppen']],
+       tag: 'Gebaut, um sich aus dem Wasser zu heben: bis 30,7 Knoten, auch mit vollem Pool noch 28.', speed: '30,7 kn', range: '430 sm', side: 'Drei Propeller und Ruder unter dem Heck', deckPool: 'Pool 4 m breit, mit Seitendecks' },
+  B: { id: 'B', name: 'Verdränger', short: 'B · Verdränger',
+       text: 'Stahlrumpf mit tieferem V, zwei großen Propellern und einem Kiel mit 30 t Ballast: ruhig, sparsam, weit.',
+       pool: 'Sechs Meter breit, fast von Bordwand zu Bordwand. Möglich machen das der breite Rumpf und 30 t Ballast im Kiel.',
+       hull: 'Variante B ist ein Verdränger mit Stahlrumpf: tieferes V, zwei große Propeller und ein Kiel mit 30 t Ballast.',
+       poolSpec: [['Maße', '6,0 × 6,3 m'], ['Wassertiefe', 'ca. 1,2 m'], ['Füllung', 'ca. 45 t'], ['Einstieg', '2 Treppen']],
+       tag: 'Ruhig, sparsam und weit: bis 16,1 Knoten und rund 1.140 Seemeilen bei Marschfahrt.', speed: '16,1 kn', range: '1.140 sm', side: 'Ballastkiel mittschiffs, zwei Propeller achtern', deckPool: 'Pool 6 m breit' }
+};
+const TECH = [
+  ['Bauweise', 'Aluminium, Rumpf und Aufbau', 'Stahlrumpf, Aluminium-Aufbau'],
+  ['Rumpfform', 'Knickspant, 11–14° Aufkimmung', 'Knickspant, 16–22° Aufkimmung'],
+  ['Antrieb', '3 × 1.939 kW', '2 × 560 kW'],
+  ['Höchstgeschwindigkeit, Pool leer / voll', '30,7 / 28,0 kn', '16,1 / 15,1 kn'],
+  ['Reichweite Marschfahrt / 10 kn', 'ca. 430 / 2.280 sm', 'ca. 1.140 / 2.100 sm'],
+  ['Pool', '4,0 × 6,3 × 1,2 m, offen (30 t)', '6,0 × 6,3 × 1,2 m, offen (45 t)'],
+  ['Fester Kielballast', 'keiner', '30 t'],
+  ['Tiefgang max.', '1,71 m Rumpf, + ca. 0,35 m Propeller', '2,38 m mit Kiel'],
+  ['Kleinstes GM', '1,67 m', '0,67 m'],
+  ['Eigenrollzeit, Pool leer', '3,8 s', '4,5 s'],
+  ['Stabilisierung', '2 Gyros, Seakeeper 40', '2 Gyros, Seakeeper 40'],
+  ['IMO IS-Code 2008', 'alle Kriterien bis auf einen Fall*', 'alle Kriterien erfüllt']
+];
+const COMMON_SPECS = [['Länge über alles', '36,4 m'], ['Breite Rumpf', '7,5 m'], ['Breite Aufbau', '6,3 m'], ['Decks', 'Oberdeck 4,5 m, Hauptdeck 2,25 m über Wasser, Unterdeck ca. 1 m darunter'], ['Gäste / Crew', '8 + 4'], ['Treibstoff', '20.000 l']];
+const FOOT_A = '* A verfehlt bei Ankunft mit 10 % Treibstoff und vollem Pool knapp den Winkel des größten Hebelarms (24° statt 25°). 10 t Wasserballast oder ein leichterer Aufbau beheben das.';
+const MODEL_NOTE = 'Alle Werte stammen aus einem vereinfachten Rechenmodell. Sie zeigen Richtung und Größenordnung und ersetzen keine Prüfung durch einen Schiffbauer.';
 const PH = (v) => typeof v === 'string' && v.includes('[');
 
 const LINKS = [
   { id:'yacht', label:'Die Yacht', href:'yacht.html' },
-  { id:'bau', label:'Bau', href:'bau.html' },
+  { id:'bau', label:'Entwicklung', href:'bau.html' },
   { id:'kontext', label:'Im Kontext', href:'kontext.html' },
   { id:'kontakt', label:'Kontakt', href:'kontakt.html' }
 ];
@@ -289,7 +393,43 @@ const PROFILE = {
 const MAXLEN = 200;
 const OPEN = '[offen]';
 PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
-const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const IMG = {"hero": "assets/tinker/tinker-hero.jpg", "aerial": "assets/tinker/tinker-aerial.jpg", "bridge": "assets/tinker/tinker-bridge.jpg", "pool": "assets/tinker/tinker-pool.jpg", "pool-B": "assets/tinker/tinker-pool-B.jpg", "salon": "assets/tinker/tinker-salon.jpg", "skylounge": "assets/tinker/tinker-skylounge.jpg", "stern": "assets/tinker/tinker-stern.jpg", "night": "assets/tinker/tinker-night.jpg", "master": "assets/tinker/tinker-master.jpg", "hull-A": "assets/tinker/tinker-hull-A.jpg", "hull-B": "assets/tinker/tinker-hull-B.jpg", "plan-A-side": "assets/tinker/tinker-plan-A-side.jpg", "plan-B-side": "assets/tinker/tinker-plan-B-side.jpg", "plan-A-ober": "assets/tinker/tinker-plan-A-ober.png", "plan-B-ober": "assets/tinker/tinker-plan-B-ober.png", "plan-A-haupt": "assets/tinker/tinker-plan-A-haupt.png", "plan-B-haupt": "assets/tinker/tinker-plan-B-haupt.png", "plan-A-unter": "assets/tinker/tinker-plan-A-unter.png", "plan-B-unter": "assets/tinker/tinker-plan-B-unter.png", "profil-A": "assets/tinker/tinker-profil-A.png", "profil-B": "assets/tinker/tinker-profil-B.png"};
+const SPEER = {
+  name: 'Tinker', type: 'Motoryacht', stand: 'Entwurf', len: '36,4 m', lenN: 36.4, beam: '7,5 m', decks: '3', guests: '8 + 4',
+  yard: '[offen]', year: '[offen]', kind: 'speer', profileRatio: 2312 / 724,
+  line: 'Ein 36-Meter-Entwurf mit drei Decks, offener Vordeck-Lounge und einem Pool auf dem Achterdeck.'
+};
+const VARIANTS = {
+  A: { id: 'A', name: 'Halbgleiter', short: 'A · Halbgleiter',
+       text: 'Aluminium, flacher Boden, scharfe Kimmkante und drei Propeller: gebaut, um sich aus dem Wasser zu heben.',
+       pool: 'Vier Meter breit, mit Teakdecks zu beiden Seiten. Die geringere Breite hält das schwappende Wasser im Zaum.',
+       hull: 'Variante A ist ein Halbgleiter aus Aluminium: flacher Boden, scharfe Kimmkante, drei Propeller.',
+       poolSpec: [['Maße', '4,0 × 6,3 m'], ['Wassertiefe', 'ca. 1,2 m'], ['Füllung', 'ca. 30 t'], ['Einstieg', '2 Treppen']],
+       tag: 'Gebaut, um sich aus dem Wasser zu heben: bis 30,7 Knoten, auch mit vollem Pool noch 28.', speed: '30,7 kn', range: '430 sm', side: 'Drei Propeller und Ruder unter dem Heck', deckPool: 'Pool 4 m breit, mit Seitendecks' },
+  B: { id: 'B', name: 'Verdränger', short: 'B · Verdränger',
+       text: 'Stahlrumpf mit tieferem V, zwei großen Propellern und einem Kiel mit 30 t Ballast: ruhig, sparsam, weit.',
+       pool: 'Sechs Meter breit, fast von Bordwand zu Bordwand. Möglich machen das der breite Rumpf und 30 t Ballast im Kiel.',
+       hull: 'Variante B ist ein Verdränger mit Stahlrumpf: tieferes V, zwei große Propeller und ein Kiel mit 30 t Ballast.',
+       poolSpec: [['Maße', '6,0 × 6,3 m'], ['Wassertiefe', 'ca. 1,2 m'], ['Füllung', 'ca. 45 t'], ['Einstieg', '2 Treppen']],
+       tag: 'Ruhig, sparsam und weit: bis 16,1 Knoten und rund 1.140 Seemeilen bei Marschfahrt.', speed: '16,1 kn', range: '1.140 sm', side: 'Ballastkiel mittschiffs, zwei Propeller achtern', deckPool: 'Pool 6 m breit' }
+};
+const TECH = [
+  ['Bauweise', 'Aluminium, Rumpf und Aufbau', 'Stahlrumpf, Aluminium-Aufbau'],
+  ['Rumpfform', 'Knickspant, 11–14° Aufkimmung', 'Knickspant, 16–22° Aufkimmung'],
+  ['Antrieb', '3 × 1.939 kW', '2 × 560 kW'],
+  ['Höchstgeschwindigkeit, Pool leer / voll', '30,7 / 28,0 kn', '16,1 / 15,1 kn'],
+  ['Reichweite Marschfahrt / 10 kn', 'ca. 430 / 2.280 sm', 'ca. 1.140 / 2.100 sm'],
+  ['Pool', '4,0 × 6,3 × 1,2 m, offen (30 t)', '6,0 × 6,3 × 1,2 m, offen (45 t)'],
+  ['Fester Kielballast', 'keiner', '30 t'],
+  ['Tiefgang max.', '1,71 m Rumpf, + ca. 0,35 m Propeller', '2,38 m mit Kiel'],
+  ['Kleinstes GM', '1,67 m', '0,67 m'],
+  ['Eigenrollzeit, Pool leer', '3,8 s', '4,5 s'],
+  ['Stabilisierung', '2 Gyros, Seakeeper 40', '2 Gyros, Seakeeper 40'],
+  ['IMO IS-Code 2008', 'alle Kriterien bis auf einen Fall*', 'alle Kriterien erfüllt']
+];
+const COMMON_SPECS = [['Länge über alles', '36,4 m'], ['Breite Rumpf', '7,5 m'], ['Breite Aufbau', '6,3 m'], ['Decks', 'Oberdeck 4,5 m, Hauptdeck 2,25 m über Wasser, Unterdeck ca. 1 m darunter'], ['Gäste / Crew', '8 + 4'], ['Treibstoff', '20.000 l']];
+const FOOT_A = '* A verfehlt bei Ankunft mit 10 % Treibstoff und vollem Pool knapp den Winkel des größten Hebelarms (24° statt 25°). 10 t Wasserballast oder ein leichterer Aufbau beheben das.';
+const MODEL_NOTE = 'Alle Werte stammen aus einem vereinfachten Rechenmodell. Sie zeigen Richtung und Größenordnung und ersetzen keine Prüfung durch einen Schiffbauer.';
 const PH = (v) => typeof v === 'string' && v.includes('[');
 
 class Component extends DCLogic {
@@ -297,7 +437,7 @@ class Component extends DCLogic {
     const t = THEME(!!this.props.dark);
     const L = (label, href) => ({ label, href });
     return { t, name: SPEER.name, cols: [
-      { h: 'Die Yacht', links: [L('Übersicht', 'index.html'), L('Datenblatt & Decks', 'yacht.html'), L('Bau', 'bau.html')] },
+      { h: 'Die Yacht', links: [L('Übersicht', 'index.html'), L('Generalplan & Daten', 'yacht.html'), L('Entwicklung', 'bau.html')] },
       { h: 'Kontext', links: [L('Moderne Yachten', 'kontext.html'), L('Methode', 'methode.html'), L('Kontakt', 'kontakt.html')] },
       { h: 'Rechtliches', links: [L('Impressum', 'impressum.html'), L('Datenschutz', 'datenschutz.html')] }
     ] };

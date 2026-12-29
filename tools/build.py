@@ -18,10 +18,7 @@ PAGES = {  # Ausgabedatei: (Titel, Komponente hell, Komponente dunkel oder None 
 LINKS = {}
 for out, (_, comp, _d) in PAGES.items():
     LINKS[comp] = out
-BLOBS = {
-    '/_blob/55d4ad09fc8b00d08dbbaa82bdea6024': 'assets/speer-logo-metall-600.png',
-    '/_blob/4029466ce92bab1d0891e68b23da1ff0': 'assets/speer-logo-metall.png',
-}
+BLOBS = json.load(open(ROOT / 'tools/blobs.json'))
 
 def load(name):
     s = (SRC / f'{name}.dc.html').read_text()
@@ -37,6 +34,8 @@ def load(name):
         tpl = tpl.replace(k, v)
     script = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
     script = re.sub(r'([\w-]+)\.dc\.html', lambda m: LINKS.get(m.group(1), m.group(0)), script)
+    for k, v in BLOBS.items():
+        script = script.replace(k, v)
     deps = re.findall(r'<dc-import\s+name="([^"]+)"', tpl)
     return tpl.strip(), script, styles, deps
 

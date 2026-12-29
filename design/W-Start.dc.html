@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Start – Speer-Yachts</title>
+<title>Tinker – Speer-Yachts</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -15,54 +15,84 @@
 <div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Archivo, sans-serif; min-height: 100vh">
   <dc-import name="W-Header" active="start" dark="{{dark}}" hint-size="100%,90px"></dc-import>
 
-  <section style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 0; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: end; justify-content: space-between">
-    <div style="display: flex; flex-direction: column; gap: 12px">
-      <span style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: {{t.muted}}">Speer-Yachts · {{y.type}}</span>
-      <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(64px, 11vw, 168px); line-height: .85; letter-spacing: -.01em">{{y.name}}</h1>
-    </div>
-    <p style="margin: 0 0 12px; max-width: 420px; font-size: 19px; line-height: 1.5; color: {{t.para}}">[Ein Satz über die Yacht: wofür sie gebaut ist und was sie von anderen unterscheidet.]</p>
-  </section>
-
-  <section aria-label="Die Yacht im Profil" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 0">
-    <div style="position: relative; height: 300px; border-bottom: 3px solid {{t.acc}}">
-      <sc-for list="{{ghosts}}" as="g" hint-placeholder-count="4">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="{{g.style}}"><path d="{{g.d}}" fill="none" stroke="{{g.stroke}}" stroke-width="1.2" vector-effect="non-scaling-stroke"></path></svg>
-      </sc-for>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Profil {{y.name}}" style="{{own.style}}"><path d="{{own.d}}" fill="{{t.acc}}"></path></svg>
-    </div>
-    <div style="{{dim.wrap}}">
-      <span style="{{dim.lineL}}"></span>
-      <span style="font-size: 15px; font-weight: 700; color: {{t.acc}}; white-space: nowrap">{{y.len}}</span>
-      <span style="{{dim.lineR}}"></span>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-top: 16px">
-      <label style="display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; color: {{t.para}}; cursor: pointer">
-        <input type="checkbox" checked="{{ctx}}" onChange="{{toggle}}" style="width: 20px; height: 20px; margin: 0; accent-color: {{t.acc}}">
-        Moderne Yachten zum Maßstab einblenden
-      </label>
-      <span style="font-size: 13px; color: {{t.muted}}">{{legend}}</span>
-    </div>
-  </section>
-
-  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; margin-top: 40px"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid {{t.ink}}; padding-top: 24px">
-    <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
-      <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px 24px 0">
-        <span style="font-size: 13px; color: {{t.muted}}">{{f.k}}</span>
-        <span style="{{f.style}}">{{f.v}}</span>
+  <section aria-label="Tinker im Abendlicht" style="position: relative; background: #0E1A2D">
+    <img src="{{img.hero}}" alt="Motoryacht Tinker im Abendlicht auf ruhiger See" style="display: block; width: 100%; height: clamp(420px, 56vw, 760px); object-fit: cover; object-position: 50% 60%">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,26,45,0) 45%, rgba(14,26,45,.78) 100%)"></div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px 40px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: end; justify-content: space-between; color: #FFFFFF">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .85">Speer-Yachts · {{y.stand}}</span>
+          <h1 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: clamp(72px, 12vw, 176px); line-height: .82; letter-spacing: -.01em">{{y.name}}</h1>
+        </div>
+        <span style="font-size: 20px; font-weight: 600; padding-bottom: 12px">{{y.len}} Motoryacht · zwei Varianten</span>
       </div>
-    </sc-for>
-  </div>
+    </div>
   </section>
 
-  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-    <sc-for list="{{teasers}}" as="c" hint-placeholder-count="3">
-      <a href="{{c.href}}" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: {{t.surf}}; border-top: 3px solid {{c.bar}}; color: {{t.ink}}; text-decoration: none; min-height: 200px">
-        <span style="font-size: 13px; font-weight: 700; color: {{t.acc}}">{{c.n}}</span>
-        <span style="font-weight: 800; font-stretch: 70%; font-size: 34px; line-height: 1">{{c.h}}</span>
-        <span style="font-size: 16px; line-height: 1.55; color: {{t.para}}">{{c.p}}</span>
-        <span style="margin-top: auto; font-size: 15px; font-weight: 600">{{c.cta}} →</span>
-      </a>
-    </sc-for>
+  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: start">
+    <p style="margin: 0; flex: 1 1 380px; font-size: 22px; line-height: 1.45">{{y.line}} Entstanden als Tinkercad-Modell, ausgearbeitet und gerendert in Blender.</p>
+    <div style="flex: 1.4 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); border-top: 1px solid {{t.ink}}">
+      <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 0 0">
+          <span style="font-weight: 800; font-stretch: 70%; font-size: 44px; line-height: 1">{{f.v}}</span>
+          <span style="font-size: 14px; color: {{t.muted}}">{{f.k}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-label="Seitenansicht" style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 0">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 20px">
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Im Profil</h2>
+      <span style="font-size: 14px; color: {{t.muted}}">Seitenansicht aus dem Generalplan, Variante A</span>
+    </div>
+    <div style="padding: 32px 24px 16px; background: {{t.surf}}">
+      <img src="{{img.profilA}}" alt="Seitenansicht der Tinker mit Aufbau, Brücke und Rumpf" style="display: block; width: 100%; height: auto">
+      <div style="display: flex; align-items: center; gap: 12px; margin-top: 14px; height: 20px; border-left: 1px solid {{t.acc}}; border-right: 1px solid {{t.acc}}">
+        <span style="flex: 1; border-top: 1px solid {{t.acc}}"></span>
+        <span style="font-size: 15px; font-weight: 700; color: {{t.acc}}">{{y.len}}</span>
+        <span style="flex: 1; border-top: 1px solid {{t.acc}}"></span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Ein Tag an Bord" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 20px">
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Ein Tag an Bord</h2>
+      <a href="W-Yacht.dc.html" style="font-size: 15px; font-weight: 600; color: {{t.ink}}">Generalplan Deck für Deck →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+      <sc-for list="{{day}}" as="d" hint-placeholder-count="8">
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+          <img src="{{d.src}}" alt="{{d.alt}}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: {{t.surf}}">
+          <figcaption style="display: flex; gap: 12px; align-items: baseline"><span style="font-size: 13px; font-weight: 700; color: {{t.acc}}">{{d.time}}</span><span style="font-size: 16px; font-weight: 600">{{d.title}}</span></figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-label="Zwei Varianten" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 20px">
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Zwei Varianten, eine Entscheidung offen</h2>
+      <span style="font-size: 14px; color: {{t.muted}}">Beide mit 7,5 m Rumpfbreite, beide stabil nach IMO IS-Code 2008</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+      <sc-for list="{{vars}}" as="v" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; background: {{t.surf}}">
+          <img src="{{v.img}}" alt="{{v.alt}}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; background: #000000">
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 28px 28px">
+            <span style="font-weight: 800; font-stretch: 70%; font-size: 32px; line-height: 1"><span style="color: {{t.acc}}">{{v.id}}</span> {{v.name}}</span>
+            <span style="font-size: 16px; line-height: 1.55; color: {{t.para}}">{{v.text}}</span>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid {{t.line}}; padding-top: 14px">
+              <sc-for list="{{v.nums}}" as="n" hint-placeholder-count="3">
+                <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; font-weight: 800; font-stretch: 70%">{{n.v}}</span><span style="font-size: 13px; color: {{t.muted}}">{{n.k}}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin: 16px 0 0; font-size: 14px; color: {{t.muted}}">{{note}} <a href="W-Yacht.dc.html" style="color: {{t.ink}}">Alle technischen Daten</a></p>
   </section>
 
   <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 0; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline">
@@ -72,18 +102,18 @@
 
   <section style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 96px">
     <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 40px; background: {{t.ink}}; color: {{t.onInk}}">
-      <div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
-        <span style="font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">{{y.name}} an Bord erleben</span>
-        <span style="font-size: 17px; line-height: 1.5; opacity: .85">Besichtigung, Charter oder Kauf: Wir melden uns persönlich.</span>
+      <div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
+        <span style="font-weight: 800; font-stretch: 70%; font-size: 40px; line-height: 1">Fragen zum Entwurf?</span>
+        <span style="font-size: 17px; line-height: 1.5; opacity: .85">Ob Schiffbau, Werft, Presse oder einfach Interesse an Tinker: Schreiben Sie uns.</span>
       </div>
-      <a href="W-Kontakt.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: {{t.acc}}; color: #FFFFFF; font-weight: 700; text-decoration: none">Anfrage senden</a>
+      <a href="W-Kontakt.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: {{t.acc}}; color: #FFFFFF; font-weight: 700; text-decoration: none">Kontakt aufnehmen</a>
     </div>
   </section>
 
   <dc-import name="W-Footer" dark="{{dark}}" hint-size="100%,300px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":3200}}'>
 const THEME = (dark) => dark
   ? { bg:'#121417', surf:'#1A1D21', ink:'#ECEAE4', muted:'#A3A7AE', para:'#C9CBCF', acc:'#E4572E', line:'#2E3238', onInk:'#121417', ghost:'#3A3F47', shades:['#24272C','#2C3036','#363A41','#43474F','#5A5F68','#7B8088','#A9ADB3','#DAD8D2'] }
   : { bg:'#F4F2ED', surf:'#EAE7E0', ink:'#1B1E22', muted:'#5B5F66', para:'#3D4148', acc:'#B23A12', line:'#CFCBC2', onInk:'#F4F2ED', ghost:'#CDC8BD', shades:['#D9D5CC','#CDC8BD','#BFB9AD','#ADA79B','#958F84','#77736B','#55534E','#33343A'] };
@@ -115,36 +145,68 @@ const PROFILE = {
 const MAXLEN = 200;
 const OPEN = '[offen]';
 PROFILE.speer = { r: .2, d: 'M0 100 L1 74 L100 74 L93 100Z M8 74 L18 52 L82 52 L91 74Z M22 52 L31 34 L67 34 L73 52Z M40 34 L45 20 L58 20 L61 34Z' };
-const SPEER = { name:'[Yachtname]', len:'[75 m]', lenN:75, year:'[Jahr]', type:'Motoryacht', yard:'[Werft]', drive:'[Antrieb]', kind:'speer' };
+const IMG = {"hero": "/_blob/00a000af565ea3f56d6684da0ddbe6a4", "aerial": "/_blob/8540db59f631dc2a8055276fcf0da714", "bridge": "/_blob/a7f8ec82b5eb440ee21b967faed7e952", "pool": "/_blob/53603ea2d906d4d8b4aaf8d360a523f6", "pool-B": "/_blob/919a575a95a3394770113be3700312dd", "salon": "/_blob/57fdfcbe8739e37d11126acd86ce7213", "skylounge": "/_blob/18144c326cbcede3d153dfe77238e5b2", "stern": "/_blob/ef49acc7744c4e6b8eae884950abc9b1", "night": "/_blob/d16ed2cbd2cea71c5608b24cc0c8a5a4", "master": "/_blob/6f01eaf4c0edf7579fb20bc6518dfcf4", "hull-A": "/_blob/b2d136a533a53603a30908864d4e151d", "hull-B": "/_blob/4a07dc3a6a68da027691060a3ff6ba0c", "plan-A-side": "/_blob/d659a5140f82a832b9f2b08bcf5baaf4", "plan-B-side": "/_blob/e61e4db1812a09782c55336b03a3ac3a", "plan-A-ober": "/_blob/24c84e2a4053c820fc7abb21664babe1", "plan-B-ober": "/_blob/eb5feb2bfe1967d216ca3c082f3a43e4", "plan-A-haupt": "/_blob/7609800576fb7c53268a0e109c1bc4ed", "plan-B-haupt": "/_blob/c2c735567abd2503d6af9ec1010af21a", "plan-A-unter": "/_blob/f4eeebcc83dbe7b1add8a170abc761ac", "plan-B-unter": "/_blob/c664f9659dce20c48ffaf07d8c145551", "profil-A": "/_blob/783538c808063bdb72b38fc91cd04e1c", "profil-B": "/_blob/1b5e47bc293003eb74ecd4130588c1bb"};
+const SPEER = {
+  name: 'Tinker', type: 'Motoryacht', stand: 'Entwurf', len: '36,4 m', lenN: 36.4, beam: '7,5 m', decks: '3', guests: '8 + 4',
+  yard: '[offen]', year: '[offen]', kind: 'speer', profileRatio: 2312 / 724,
+  line: 'Ein 36-Meter-Entwurf mit drei Decks, offener Vordeck-Lounge und einem Pool auf dem Achterdeck.'
+};
+const VARIANTS = {
+  A: { id: 'A', name: 'Halbgleiter', short: 'A · Halbgleiter',
+       text: 'Aluminium, flacher Boden, scharfe Kimmkante und drei Propeller: gebaut, um sich aus dem Wasser zu heben.',
+       pool: 'Vier Meter breit, mit Teakdecks zu beiden Seiten. Die geringere Breite hält das schwappende Wasser im Zaum.',
+       hull: 'Variante A ist ein Halbgleiter aus Aluminium: flacher Boden, scharfe Kimmkante, drei Propeller.',
+       poolSpec: [['Maße', '4,0 × 6,3 m'], ['Wassertiefe', 'ca. 1,2 m'], ['Füllung', 'ca. 30 t'], ['Einstieg', '2 Treppen']],
+       tag: 'Gebaut, um sich aus dem Wasser zu heben: bis 30,7 Knoten, auch mit vollem Pool noch 28.', speed: '30,7 kn', range: '430 sm', side: 'Drei Propeller und Ruder unter dem Heck', deckPool: 'Pool 4 m breit, mit Seitendecks' },
+  B: { id: 'B', name: 'Verdränger', short: 'B · Verdränger',
+       text: 'Stahlrumpf mit tieferem V, zwei großen Propellern und einem Kiel mit 30 t Ballast: ruhig, sparsam, weit.',
+       pool: 'Sechs Meter breit, fast von Bordwand zu Bordwand. Möglich machen das der breite Rumpf und 30 t Ballast im Kiel.',
+       hull: 'Variante B ist ein Verdränger mit Stahlrumpf: tieferes V, zwei große Propeller und ein Kiel mit 30 t Ballast.',
+       poolSpec: [['Maße', '6,0 × 6,3 m'], ['Wassertiefe', 'ca. 1,2 m'], ['Füllung', 'ca. 45 t'], ['Einstieg', '2 Treppen']],
+       tag: 'Ruhig, sparsam und weit: bis 16,1 Knoten und rund 1.140 Seemeilen bei Marschfahrt.', speed: '16,1 kn', range: '1.140 sm', side: 'Ballastkiel mittschiffs, zwei Propeller achtern', deckPool: 'Pool 6 m breit' }
+};
+const TECH = [
+  ['Bauweise', 'Aluminium, Rumpf und Aufbau', 'Stahlrumpf, Aluminium-Aufbau'],
+  ['Rumpfform', 'Knickspant, 11–14° Aufkimmung', 'Knickspant, 16–22° Aufkimmung'],
+  ['Antrieb', '3 × 1.939 kW', '2 × 560 kW'],
+  ['Höchstgeschwindigkeit, Pool leer / voll', '30,7 / 28,0 kn', '16,1 / 15,1 kn'],
+  ['Reichweite Marschfahrt / 10 kn', 'ca. 430 / 2.280 sm', 'ca. 1.140 / 2.100 sm'],
+  ['Pool', '4,0 × 6,3 × 1,2 m, offen (30 t)', '6,0 × 6,3 × 1,2 m, offen (45 t)'],
+  ['Fester Kielballast', 'keiner', '30 t'],
+  ['Tiefgang max.', '1,71 m Rumpf, + ca. 0,35 m Propeller', '2,38 m mit Kiel'],
+  ['Kleinstes GM', '1,67 m', '0,67 m'],
+  ['Eigenrollzeit, Pool leer', '3,8 s', '4,5 s'],
+  ['Stabilisierung', '2 Gyros, Seakeeper 40', '2 Gyros, Seakeeper 40'],
+  ['IMO IS-Code 2008', 'alle Kriterien bis auf einen Fall*', 'alle Kriterien erfüllt']
+];
+const COMMON_SPECS = [['Länge über alles', '36,4 m'], ['Breite Rumpf', '7,5 m'], ['Breite Aufbau', '6,3 m'], ['Decks', 'Oberdeck 4,5 m, Hauptdeck 2,25 m über Wasser, Unterdeck ca. 1 m darunter'], ['Gäste / Crew', '8 + 4'], ['Treibstoff', '20.000 l']];
+const FOOT_A = '* A verfehlt bei Ankunft mit 10 % Treibstoff und vollem Pool knapp den Winkel des größten Hebelarms (24° statt 25°). 10 t Wasserballast oder ein leichterer Aufbau beheben das.';
+const MODEL_NOTE = 'Alle Werte stammen aus einem vereinfachten Rechenmodell. Sie zeigen Richtung und Größenordnung und ersetzen keine Prüfung durch einen Schiffbauer.';
 const PH = (v) => typeof v === 'string' && v.includes('[');
 
-const SCALE = 130, STAGE_W = 1200, STAGE_H = 296;
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { ctx: true }; }
   renderVals() {
     const dark = !!this.props.dark, t = THEME(dark), y = SPEER;
-    const box = (len, kind) => { const w = len / SCALE * 100; return 'position: absolute; bottom: 0; left: ' + (50 - w / 2) + '%; width: ' + w + '%; height: ' + Math.min(STAGE_H, Math.round(len / SCALE * STAGE_W * PROFILE[kind].r)) + 'px'; };
-    const ctxList = this.state.ctx ? YACHTS.filter((v) => v.lenN <= SCALE && v.kind !== 'sail').sort((a, b) => b.lenN - a.lenN) : [];
-    const ghosts = ctxList.map((v) => ({ d: PROFILE[v.kind].d, stroke: t.muted, style: box(v.lenN, v.kind) + '; opacity: .55' }));
-    const w = y.lenN / SCALE * 100;
-    const line = 'flex: 1; height: 0; border-top: 1px solid ' + t.acc;
     const below = YACHTS.filter((v) => v.lenN < y.lenN).sort((a, b) => b.lenN - a.lenN)[0];
     const above = YACHTS.filter((v) => v.lenN > y.lenN).sort((a, b) => a.lenN - b.lenN)[0];
-    const facts = [['Länge', y.len], ['Gäste / Crew', '[12] / [20]'], ['Reichweite', '[5.000 sm]'], ['Antrieb', y.drive]]
-      .map(([k, v]) => ({ k, v, style: 'font-size: 30px; font-weight: 800; font-stretch: 70%; color: ' + (PH(v) ? t.acc : t.ink) }));
+    const D = (k, time, title, alt) => ({ src: IMG[k], time, title, alt });
     return {
-      dark, t, y, ghosts,
-      legend: (ctxList.length ? 'Umrisse: ' + ctxList.map((v) => v.name + ' ' + v.len).join(', ') + ' · ' : '') + 'Volle Breite = 130 m · schematisch', ctx: this.state.ctx, facts,
-      toggle: () => this.setState({ ctx: !this.state.ctx }),
-      own: { d: PROFILE.speer.d, style: box(y.lenN, 'speer') + '; z-index: 2' },
-      dim: { wrap: 'display: flex; align-items: center; gap: 12px; margin: 10px 0 0 ' + (50 - w / 2) + '%; width: ' + w + '%; border-left: 1px solid ' + t.acc + '; border-right: 1px solid ' + t.acc + '; height: 20px',
-        lineL: line, lineR: line },
-      teasers: [
-        { n: '01', h: 'Decks & Räume', p: '[Vier Decks, Platz für 12 Gäste. Kurz beschreiben, was an Bord besonders ist.]', cta: 'Zum Datenblatt', href: 'W-Yacht.dc.html', bar: t.acc },
-        { n: '02', h: 'Energie', p: '[Antrieb und Energiesystem in zwei Sätzen: was die Yacht sparsamer oder leiser macht.]', cta: 'Technik ansehen', href: 'W-Yacht.dc.html', bar: t.ink },
-        { n: '03', h: 'Bau', p: '[Werft, Design und der Stand des Baus, vom Konzept bis zur Ablieferung.]', cta: 'Zum Bau', href: 'W-Werft.dc.html', bar: t.ink }
+      dark, t, y, note: MODEL_NOTE,
+      img: { hero: IMG.hero, profilA: IMG['profil-A'] },
+      facts: [{ v: y.len, k: 'Länge über alles' }, { v: y.beam, k: 'Breite des Rumpfs' }, { v: y.decks, k: 'Decks, eine Wendeltreppe' }, { v: y.guests, k: 'Gäste und Crew' }],
+      day: [
+        D('bridge', '07:30', 'Brücke', 'Blick von der Brücke über Steuerstand und Vordeck auf die See'),
+        D('aerial', '10:00', 'Aus der Luft', 'Die Yacht von oben mit Teakdecks, Pool und offener Vordeck-Lounge'),
+        D('pool', '13:00', 'Pool auf dem Achterdeck', 'Pool auf dem Achterdeck in der Mittagssonne'),
+        D('salon', '16:00', 'Salon und Wendeltreppe', 'Salon mit Sofas, Essbereich und Wendeltreppe'),
+        D('stern', '18:45', 'Heck und Badeplattform', 'Heck mit Treppe und Badeplattform im Abendlicht'),
+        D('skylounge', '19:50', 'Skylounge', 'Skylounge mit Ecksofa und Bar vor dem Sonnenuntergang'),
+        D('night', '21:30', 'Vor Anker', 'Die Yacht nachts vor Anker mit leuchtendem Pool'),
+        D('master', '23:00', 'Eignerkabine', 'Eignerkabine mit Doppelbett und Rumpffenster')
       ],
-      context: 'Mit ' + y.len + ' liegt ' + y.name + ' zwischen ' + (below ? below.name + ' (' + below.len + ')' : '–') + ' und ' + (above ? above.name + ' (' + above.len + ')' : '–') + ', gemessen an den modernsten Yachten der Welt.'
+      vars: ['A', 'B'].map((k) => { const v = VARIANTS[k]; return { ...v, img: IMG['hull-' + k], alt: 'Rumpf von Variante ' + k + ' von schräg unten',
+        nums: [{ v: v.speed, k: 'Höchstgeschw.' }, { v: v.range, k: 'Reichweite Marsch' }, { v: v.poolSpec[0][1].split(' ×')[0] + ' m', k: 'Poolbreite' }] }; }),
+      context: 'Mit ' + y.len + ' ist ' + y.name + ' eine der kompaktesten Yachten im Index: länger als ' + below.name + ' (' + below.len + '), kürzer als ' + above.name + ' (' + above.len + ') und alle übrigen.'
     };
   }
 }
